@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14293D">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blonay PF">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Blonay PF</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14293D;--teal:#0E8A7D;--bg:#F4F2EE;--card:#fff;--ink:#14293D;--mut:#6B7785;--line:#E3DFD8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:84px}
+header{background:var(--navy);color:#fff;padding:18px 18px 22px}
+header small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+header h1{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700;margin-top:2px}
+header p{font-size:13px;opacity:.8;margin-top:4px}
+main{padding:14px;max-width:560px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;margin-bottom:4px}
+.lead{font-size:13px;color:var(--mut);margin-bottom:14px;line-height:1.45}
+.q{display:block;font-weight:600;font-size:15px;margin-bottom:10px;line-height:1.35}
+.opt{font-weight:400;color:var(--mut);font-size:12px}
+.q-hint{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:6px}
+.grp{display:grid;gap:6px}
+.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.g2{grid-template-columns:1fr 1fr}.g1{grid-template-columns:1fr}
+.grp button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 15px Inter;color:var(--ink);padding:6px 8px}
+.g1 button{text-align:left;font-weight:500;font-size:14px}
+.grp button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:15px Inter;margin-top:10px}
+textarea{min-height:70px;resize:vertical}
+.btn{display:block;width:100%;height:52px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:600 16px Inter;margin-top:6px}
+.btn:disabled{opacity:.35}
+.who{display:flex;justify-content:space-between;align-items:center}
+.who b{font-size:16px}
+.link{border:0;background:none;color:var(--teal);font:600 13px Inter;text-decoration:underline}
+.ok{text-align:center;padding:30px 16px}.ok .big{font-size:44px}
+.demo{font-size:11px;color:#9a5b12;background:#FFF4E2;border-radius:8px;padding:8px 10px;margin-top:10px;line-height:1.4}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));background:#E7E3DC;border-radius:11px;padding:3px;margin-bottom:12px}
+.seg button{height:38px;border:0;border-radius:9px;background:none;font:600 14px Inter;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}
+.stg button{height:52px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 13px Inter;color:var(--ink);line-height:1.2}
+.stg button small{display:block;font-weight:400;font-size:10px;color:var(--mut)}
+.stg button.on{background:var(--navy);border-color:var(--navy);color:#fff}.stg button.on small{color:#cfd7df}
+.stginfo{font-size:13px;background:#EEF1F4;border-radius:10px;padding:10px 12px;line-height:1.5}
+.ex{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0}
+.chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;color:#fff;font-size:16px}
+.chk.done{background:var(--teal);border-color:var(--teal)}
+.ex h3{font-size:15px;font-weight:600}
+.ex p{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.4}
+.eyes{display:inline-block;font-size:11px;font-weight:600;background:var(--navy);color:#fff;border-radius:6px;padding:3px 7px;margin-top:6px;margin-right:4px}
+.dose{display:inline-block;font-size:12px;font-weight:600;background:#E6F3F1;color:var(--teal);border-radius:6px;padding:3px 7px;margin-top:6px}
+.vid{font-size:12px;color:var(--mut);margin-top:5px}.vid i{color:var(--ink)}
+.mu{font-size:12px;font-style:italic;color:var(--mut);margin-top:4px}
+.timer{display:inline-flex;align-items:center;height:28px;padding:0 10px;margin-top:8px;margin-left:4px;border-radius:7px;border:1.5px solid var(--navy);background:#fff;font:600 12px Inter;color:var(--navy)}
+.timer.run{background:var(--navy);color:#fff}.timer.pause{background:#E7E3DC;border-color:#E7E3DC;color:var(--ink)}
+.note{font-size:13px;line-height:1.5;background:#EEF1F4;border-radius:10px;padding:12px}
+table.wk{width:100%;border-collapse:collapse;font-size:13px}
+table.wk td{padding:9px 4px;border-top:1px solid var(--line);vertical-align:top}
+table.wk td:first-child{font-weight:600;width:34%}
+.day{border-top:1px solid var(--line);padding:12px 0}.day:first-of-type{border-top:0}
+.day b{font-size:14px}.day ul{margin:6px 0 0 18px;font-size:13px;color:#33414F;line-height:1.55}
+.prog{height:6px;background:#E7E3DC;border-radius:3px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:#C2410C;color:#fff;display:grid;place-items:center;font:700 16px 'Barlow Condensed',sans-serif}
+.tcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;font-family:Inter;color:var(--ink)}
+.tcard .ic{flex:none;width:46px;height:46px;border-radius:12px;background:#FFF1E6;display:grid;place-items:center;font-size:24px}
+.tcard b{font-family:'Barlow Condensed',sans-serif;font-size:21px;display:block}
+.tcard span{font-size:13px;color:var(--mut)}
+.tcard .arr{margin-left:auto;font-size:22px;color:var(--mut)}
+.poster{background:#FFF6E9;border:1px solid #F0E2CC;border-radius:16px;padding:20px 18px;margin-bottom:12px}
+.poster h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:.95;text-transform:uppercase;color:#C2410C}
+.poster .st{font-size:16px;font-weight:500;margin-top:6px}
+.poster .what{background:var(--navy);color:#FFF6E9;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:16px;line-height:1.4}
+.poster .what small{display:block;font:700 13px 'Barlow Condensed';letter-spacing:.12em;text-transform:uppercase;color:#FDBA74;margin-bottom:4px}
+.poster p.tx{font-size:15px;line-height:1.45;margin-top:14px}
+.poster .prg{font-size:14px;font-weight:600;margin-top:10px}.poster .prg em{color:#C2410C;font-style:normal}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.why div{background:#C2410C;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.25}
+.why div b{display:block;font:800 22px 'Barlow Condensed'}
+.rules{border-top:2px solid var(--navy);margin-top:16px;padding-top:10px}
+.rules small{font:700 14px 'Barlow Condensed';letter-spacing:.12em;text-transform:uppercase}
+.rules p{font-size:15px;font-weight:600;margin-top:6px;line-height:1.35}
+.back{border:0;background:none;font:600 14px Inter;color:var(--teal);margin:2px 0 12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;padding:6px 0;font:500 11px Inter;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav button.on{color:var(--teal)}
+.tubes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.tb{display:flex;flex-direction:column;align-items:center}
+.tube{position:relative;width:40px;height:190px;border:2.5px solid var(--navy);border-top:0;border-radius:0 0 20px 20px;background:#fff;overflow:hidden}
+.tube .zone{position:absolute;left:0;right:0;bottom:65%;height:20%;background:rgba(14,138,125,.13);border-top:1.5px dashed var(--teal);border-bottom:1.5px dashed var(--teal)}
+.tube .liq{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .9s ease}
+.tb .pc{font:700 17px 'Barlow Condensed';margin-top:5px}
+.tb .dl{font:700 13px 'Barlow Condensed';height:16px}
+.tb .dl.up{color:var(--teal)}.tb .dl.dn{color:#C2410C}
+.tb .nm{font-size:11px;font-weight:600;text-align:center;line-height:1.2;min-height:28px;margin-top:2px}
+.stp{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:6px}
+.stp button{width:36px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:700 17px Inter;color:var(--ink)}
+.stp b{font:700 20px 'Barlow Condensed';min-width:22px;text-align:center}
+.stp b.warn{color:#C2410C}
+.pts{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pts .big2{font:700 34px 'Barlow Condensed';color:var(--teal)}
+.month{font:700 13px 'Barlow Condensed';letter-spacing:.12em;text-transform:uppercase;color:#C2410C}
+.rl{font-size:13px;line-height:1.45;padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.rl:first-of-type{border-top:0}.rl span{flex:none;font-size:18px}
+.ev{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;margin-top:8px}
+.ev.g{background:#E6F3F1}.ev.o{background:#FFF1E6}.ev.b{background:#EEF1F4}
+.stars{font-size:34px;text-align:center;letter-spacing:4px;margin:4px 0}
+.leg{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-top:10px}
+.leg i{display:inline-block;width:18px;height:10px;background:rgba(14,138,125,.13);border-top:1.5px dashed var(--teal);border-bottom:1.5px dashed var(--teal)}
+nav{grid-template-columns:repeat(6,1fr)!important}
+nav{padding-left:2px!important;padding-right:2px!important}
+nav button{font-size:10px!important;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;min-width:0}
+</style>
+</head>
+<body>
+<header>
+  <small>Blonay Basket · PF 2026/27</small>
+  <h1 id="ttl">Questionnaire</h1>
+  <p id="sub">Chaque mercredi · moins d'une minute</p>
+</header>
+<main>
+
+<!-- QUESTIONNAIRE -->
+<section class="view on" id="v-q">
+  <div id="qform">
+    <div class="card" id="pick">
+      <span class="q">🏀 Ton équipe</span>
+      <div class="grp g2" id="teams"><button data-t="U16">U16 F</button><button data-t="U18">U18 F</button></div>
+      <div id="namesbox" style="display:none;margin-top:14px">
+        <span class="q">👤 Ton nom</span>
+        <div class="grp g2" id="names"></div>
+      </div>
+    </div>
+    <div class="card who" id="whocard" style="display:none">
+      <div><span class="opt">Tu réponds en tant que</span><br><b id="whoname"></b></div>
+      <button class="link" id="change">Ce n'est pas moi</button>
+    </div>
+    <div id="qs"></div>
+    <button class="btn" id="send" disabled>Envoyer</button>
+    <div class="demo" id="pending" style="display:none"></div>
+  </div>
+  <div class="card ok" id="qok" style="display:none">
+    <div class="big">✓</div>
+    <h2>Merci <span id="okn"></span> !</h2>
+    <p class="lead" style="margin-top:6px" id="okmsg">Seul João voit tes réponses. Rien n'est partagé avec le groupe.</p>
+    <button class="btn" id="again" style="background:var(--navy)">Retour</button>
+  </div>
+</section>
+
+<!-- ROUTINE -->
+<section class="view" id="v-r">
+  <div class="seg"><button class="on" data-s="ch">Cheville</button><button data-s="ge">Genou</button></div>
+
+  <div id="r-ch">
+    <div class="card">
+      <h2>Routine cheville</h2>
+      <p class="lead">2 × 30 s par jambe · 30 s de pause<br>5 fois par semaine pendant 4 semaines, puis 3 fois. Jamais le jour du match.</p>
+      <span class="q" style="margin-bottom:4px">Mon étape</span>
+      <div class="stg" id="stg">
+        <button data-e="1">Étape 1<small>sem. 1</small></button>
+        <button data-e="2">Étape 2<small>sem. 2</small></button>
+        <button data-e="3">Étape 3<small>sem. 3</small></button>
+        <button data-e="4">Étape 4<small>sem. 4 et +</small></button>
+      </div>
+      <div class="stginfo" id="stginfo"></div>
+    </div>
+    <div class="card">
+      <div class="list" data-r="ch">
+        <div class="ex" data-n="1"><button class="chk">✓</button><div><h3>1 · Appui sur une jambe</h3><p>Debout sur une jambe, genou légèrement fléchi, mains sur les hanches.</p><span class="eyes" hidden>Yeux fermés</span><span class="dose">2 × 30 s / jambe</span><button class="timer">⏱ 30 s</button><div class="vid">Vidéo Get Set : <i>Single-leg balance</i></div></div></div>
+        <div class="ex" data-n="2"><button class="chk">✓</button><div><h3>2 · Jambe libre qui balance</h3><p>Même position. La jambe libre balance lentement d'avant en arrière.</p><span class="eyes" hidden>Yeux fermés</span><span class="dose">2 × 30 s / jambe</span><button class="timer">⏱ 30 s</button></div></div>
+        <div class="ex" data-n="3"><button class="chk">✓</button><div><h3>3 · Mini-flexion sur une jambe</h3><p>Descends d'un petit quart, remonte lentement.</p><span class="eyes" hidden>Yeux fermés</span><span class="dose">2 × 30 s / jambe</span><button class="timer">⏱ 30 s</button></div></div>
+        <div class="ex" data-n="4"><button class="chk">✓</button><div><h3>4 · Appui + passes</h3><p>Sur une jambe, passes à deux mains avec une partenaire ou contre un mur.</p><span class="dose">2 × 30 s / jambe</span><button class="timer">⏱ 30 s</button><div class="vid">Vidéo Get Set : <i>Single-leg balance with ball</i></div></div></div>
+      </div>
+      <div class="prog"><i></i></div>
+    </div>
+    <div class="card">
+      <h2>Dans l'appli Get Set</h2>
+      <div class="note" id="getset" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <div id="r-ge" style="display:none">
+    <div class="card">
+      <h2>Ma routine · Genou</h2>
+      <p class="lead">À la suite de la routine cheville.</p>
+      <div class="list" data-r="ge">
+        <div class="ex"><button class="chk">✓</button><div><h3>Réception tenue</h3><p>Petit saut, atterris sur 2 pieds, <b>tiens 2 s</b>, genoux dans l'axe des pieds.</p><span class="dose">2 × 5</span><div class="mu">Quadriceps, fessiers</div></div></div>
+        <div class="ex"><button class="chk">✓</button><div><h3>Fente arrière</h3><p>Grand pas en arrière, talon avant au sol, tronc haut, genou dans l'axe.</p><span class="dose">2 × 8 par jambe</span><div class="mu">Quadriceps, grand fessier</div></div></div>
+        <div class="ex"><button class="chk">✓</button><div><h3>Talons (mollets) · optionnel</h3><p>Monte sur la pointe des pieds, descends lentement.</p><span class="dose">2 × 12</span><div class="mu">Gastrocnémiens, soléaire</div></div></div>
+      </div>
+      <div class="prog"><i></i></div>
+    </div>
+    <div class="card">
+      <h2>Dans la semaine</h2>
+      <table class="wk">
+        <tr><td>Lundi</td><td>Réception tenue + fente arrière (+ talons)</td></tr>
+        <tr><td>Mercredi</td><td>PF avec João</td></tr>
+        <tr><td>Jeudi</td><td>Réception tenue seulement</td></tr>
+        <tr><td>Vendredi</td><td>Technique de mouvement, sans charge</td></tr>
+      </table>
+    </div>
+    <div class="card note">Si tu as une douleur, dis-le à João directement ou indique-la dans le <b>questionnaire du mercredi</b>.</div>
+  </div>
+</section>
+
+<!-- ECHAUFFEMENT DU MERCREDI -->
+<section class="view" id="v-e">
+  <div class="seg"><button class="on" data-s="mer">Mercredi</button><button data-s="match">Match</button><button data-s="calme">Retour au calme</button></div>
+  <div id="e-mer">
+  <div class="card">
+    <h2>La routine du mercredi</h2>
+    <p class="lead">Toujours les mêmes 8 exercices, dans le même ordre. Environ 10 minutes, par vagues de 5. Elle élève la température des muscles et prépare les articulations aux mouvements du basket.</p>
+    <div class="note">L'ordre ne change jamais : on va du plus lent au plus rapide. Les deux derniers exercices sont les plus vifs.</div>
+  </div>
+  <div class="card">
+    <div>
+      <div class="ex"><span class="num">1</span><div><h3>Genou à la poitrine</h3><p>En marchant, tire un genou contre la poitrine et monte sur la pointe du pied d'appui.</p><span class="dose">Demi-terrain · retour en jog</span></div></div>
+      <div class="ex"><span class="num">2</span><div><h3>Fente arrière, bras en l'air</h3><p>Grand pas en arrière, bras tendus vers le ciel, puis attrape ton pied derrière pour étirer la cuisse.</p><span class="dose">Demi-terrain · retour en jog</span></div></div>
+      <div class="ex"><span class="num">3</span><div><h3>Charnière sur une jambe, en marchant</h3><p>Le buste part vers l'avant, la jambe arrière reste tendue, dos plat, bras devant.</p><span class="dose">Demi-terrain · retour en foulées</span></div></div>
+      <div class="ex"><span class="num">4</span><div><h3>Équilibre sur une jambe, toucher sur le côté</h3><p>Sur une jambe, mains au-dessus de la tête ; l'autre pied va toucher loin sur le côté.</p><span class="dose">Sur place · 10 par jambe</span></div></div>
+      <div class="ex"><span class="num">5</span><div><h3>Fente latérale avec rotation</h3><p>Grand pas sur le côté, puis rotation du buste.</p><span class="dose">Demi-terrain · retour de l'autre côté</span></div></div>
+      <div class="ex"><span class="num">6</span><div><h3>Rotation de hanche vers squat</h3><p>Le genou passe par-dessus une haie imaginaire, en avant puis en arrière, et tu descends en squat.</p><span class="dose">Demi-terrain · retour en course arrière</span></div></div>
+      <div class="ex"><span class="num">7</span><div><h3>Hip poppers</h3><p>Petits sauts rapides : les hanches tournent d'un côté à l'autre, les épaules restent face à l'avant.</p><span class="dose">Sur place · 10 répétitions</span></div></div>
+      <div class="ex"><span class="num">8</span><div><h3>Quick feet puis carioca</h3><p>Pas croisés très rapides, puis pas croisés en montant le genou haut.</p><span class="dose">Mi-terrain puis ligne de fond</span></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Nos 2 règles</h2>
+    <table class="wk"><tr><td colspan="2" style="font-weight:600;width:auto">Amplitude complète : on n'est pas pressées.</td></tr><tr><td colspan="2" style="font-weight:600;width:auto">Bassin stable, le dos ne se cambre pas.</td></tr></table>
+  </div>
+  </div>
+  <div id="e-match" style="display:none">
+    <div class="card">
+      <h2>Avant le match</h2>
+      <p class="lead">La partie physique de l'échauffement, dans l'ordre. Le reste se compose de tirs, d'ateliers avec ballon et de défense stunt.</p>
+      <div class="ex"><span class="num">1</span><div><h3>La routine du mercredi</h3><p>Les 8 exercices, dans le même ordre.</p><span class="dose">2 vagues · demi-terrain</span></div></div>
+      <div class="ex"><span class="num">2</span><div><h3>Ateliers chevilles et hanches</h3><p><b>Élastiques :</b> pas latéraux, mini-band au-dessus des genoux, 2 × 8 par côté · pas chassés explosifs, élastique à la taille, 2 × 3 par côté.<br><b>Réaction et équilibre :</b> balle de tennis, 6 balles rattrapées en dribblant de l'autre main · appui sur une jambe sur coussin, passes avec ta partenaire, 30 s par jambe.</p><span class="dose">En binômes · on change d'atelier à la moitié du temps</span></div></div>
+      <div class="ex"><span class="num">3</span><div><h3>Après le vestiaire : école de course</h3><p>Marche arrière basse puis course arrière, 2 passages · pas latéral explosif : 2 shuffles, pause, jusqu'à mi-terrain · rebonds à 45° : 4 rebonds puis sprint.</p><span class="dose">2 vagues · retour en marchant</span></div></div>
+      <div class="ex"><span class="num">4</span><div><h3>Juste avant le banc</h3><p>2 sprints de 3 à 5 s au signal.</p><span class="dose">Tête haute, départ explosif</span></div></div>
+    </div>
+    <div class="card">
+      <h2>Pendant le match</h2>
+      <div class="ex"><span class="num">🧥</span><div><h3>Sur le banc</h3><p>Veste ou serviette sur les jambes : reste au chaud.</p></div></div>
+      <div class="ex"><span class="num">⚡</span><div><h3>Avant d'entrer</h3><p>À côté de la table, c'est le seul moment autorisé : 3 à 5 sauts de plus en plus hauts, skipping court, appuis latéraux rapides.</p></div></div>
+      <div class="ex"><span class="num">⏸</span><div><h3>Mi-temps</h3><p>Au retour du vestiaire, sur le terrain : 30 s de trot + quick feet carioca → 2 × (5 m pas chassés + 5 m sprint) → 3 à 5 sauts de plus en plus hauts → puis tirs et dribbles.</p></div></div>
+    </div>
+    <div class="card note"><b>Pourquoi ?</b> Pendant une pause assise, la température des muscles baisse et la hauteur de saut aussi. Quelques efforts courts et intenses (sprints, sauts) aident à la maintenir.</div>
+  </div>
+  <div id="e-calme" style="display:none">
+    <div class="card">
+      <h2>Retour au calme · mobilité</h2>
+      <p class="lead">5 minutes en fin d'entraînement, sur un tapis et près d'un mur. On finit couchée et calme.</p>
+      <div class="ex"><span class="num">1</span><div><h3>Cheville : genou au mur</h3><p>Pied à plat, talon collé au sol. Avance le genou vers le mur, dans l'axe du 2ᵉ orteil, et tiens.</p><span class="dose">30 s par côté</span><div class="mu">« Le talon ne décolle jamais. »</div></div></div>
+      <div class="ex"><span class="num">2</span><div><h3>Fléchisseurs de hanche : fente basse</h3><p>Genou arrière au sol, buste droit. Serre le fessier de la jambe arrière et avance le bassin. Tiens.</p><span class="dose">30 s par côté</span><div class="mu">« Serre les fessiers, ne te cambre pas. »</div></div></div>
+      <div class="ex"><span class="num">3</span><div><h3>Rotations de hanche : 90/90 assise</h3><p>Assise, les deux genoux fléchis à 90°. Dos long, penche le buste vers le tibia avant. Tiens.</p><span class="dose">30 s par côté</span><div class="mu">« Grandis-toi, puis penche-toi. »</div></div></div>
+      <div class="ex"><span class="num">4</span><div><h3>Rotation thoracique : « livre ouvert »</h3><p>Couchée sur le côté, genoux fléchis à 90°, bras tendus devant. Ouvre le bras du dessus vers l'arrière et suis la main du regard. Tiens 3 s, reviens lentement.</p><span class="dose">5 par côté</span><div class="mu">« Les genoux restent collés, expire en ouvrant. »</div></div></div>
+      <div class="ex"><span class="num">5</span><div><h3>Extension thoracique : posture de l'enfant</h3><p>À genoux, fessiers vers les talons, bras allongés devant, buste vers le sol. Respiration lente par le nez.</p><span class="dose">5 à 6 respirations</span><div class="mu">« Expire longtemps, laisse tomber le buste. »</div></div></div>
+    </div>
+    <div class="card note"><b>Consignes :</b> tension nette mais sans douleur · positions tenues, sans à-coups · respiration lente par le nez.<br><b>Si tu es très souple :</b> aux exercices 2 et 3, arrête-toi avant la fin de l'amplitude et contracte les muscles 3 à 5 s au lieu de t'enfoncer dans la position.</div>
+  </div>
+</section>
+
+<!-- NOS THEMES -->
+<section class="view" id="v-t">
+  <div id="tlist">
+    <div class="card"><h2>Notre entraînement</h2><p class="lead" style="margin:0">Ce qu'on fait le mercredi, et pourquoi. Touche un thème pour l'ouvrir.</p></div>
+    <div id="tcards"></div>
+  </div>
+  <div id="tdetail" style="display:none"></div>
+</section>
+
+<!-- JEU DE LA SAISON -->
+<section class="view" id="v-g">
+  <div id="g-intro">
+    <div class="card">
+      <h2>Le défi des 5 tubes</h2>
+      <div class="ev b" style="margin:0 0 10px">⏱️ <b>Une saison entière en 2 minutes.</b> Pas besoin d'attendre : les mois défilent dès que tu valides. Rejoue autant de fois que nécessaire pour réussir.</div>
+      <p class="lead">C'est toi la préparatrice physique. Ta mission : arriver aux <b>playoffs en mai</b> avec une équipe au point dans <b>toutes</b> ses qualités physiques.</p>
+      <div class="ev g" style="margin:0 0 10px"><b>🎯 Pour gagner, en mai :</b><br>les 5 tubes dans la <b>zone verte</b> (65 à 85 %) <b>et</b> pas plus de <b>10 %</b> d'écart entre le tube le plus haut et le plus bas.</div>
+      <div class="rl"><span>🧪</span><div>Les tubes ne partent pas du même niveau. Comme chez nous, l'<b>endurance</b> part plus bas que les autres.</div></div>
+      <div class="rl"><span>🎯</span><div>Chaque mois, tu as <b>10 points</b> d'entraînement à répartir. C'est ton <b>plafond</b> : tout ce que l'équipe peut encaisser et récupérer. Ce que tu donnes à un tube, tu ne le donnes pas aux autres.</div></div>
+      <div class="rl"><span>📈</span><div>Plus un tube est plein, plus il est difficile de le faire monter. Aucun tube n'arrive à 100 %.</div></div>
+      <div class="rl"><span>💧</span><div>Un tube qui ne reçoit <b>aucun point</b> pendant un mois se vide un peu.</div></div>
+      <div class="rl"><span>🥵</span><div>Plus de <b>4 points</b> dans le même tube en un mois, c'est trop : l'équipe est fatiguée et tu auras <b>2 points de moins</b> le mois suivant.</div></div>
+      <div class="rl"><span>🎄</span><div>Pendant les <b>vacances</b>, tous les tubes baissent.</div></div>
+      <p class="lead" style="margin:10px 0 0">Tu n'y arriveras sans doute pas du premier coup, et c'est normal : essaie, observe ce qui se passe et recommence.</p>
+      <button class="btn" id="g-start" style="margin-top:12px">Lancer la saison</button>
+      <div class="opt" id="g-count" style="text-align:center;margin-top:8px"></div>
+    </div>
+  </div>
+  <div id="g-play" style="display:none">
+    <div class="card">
+      <div class="pts"><div><div class="month" id="g-month"></div><h2 id="g-mtitle" style="margin:0"></h2></div><div style="text-align:right"><div class="big2" id="g-left"></div><span class="opt">points à placer</span></div></div>
+      <div class="tubes" id="g-tubes"></div>
+      <div class="leg"><i></i>Zone verte : le niveau à atteindre en mai</div>
+      <div id="g-msg"></div>
+      <button class="btn" id="g-go" disabled>Valider le mois</button>
+    </div>
+  </div>
+  <div id="g-end" style="display:none"></div>
+</section>
+
+<!-- NOEL -->
+<section class="view" id="v-n">
+  <div class="card">
+    <h2>Programme des fêtes</h2>
+    <p class="lead" style="margin-bottom:10px"><b>Du 24 décembre au 10 janvier.</b> Depuis août, tu as construit de la force, de l'explosivité et de l'endurance. Si tu t'arrêtes complètement pendant deux semaines, une partie de ce travail se perd. Pour le garder, il suffit de rester active : 3 séances courtes par semaine, à la maison.</p>
+    <div class="pts" style="margin:0"><span class="opt">Mes séances faites</span><b id="n-count" style="font:700 20px 'Barlow Condensed'">0 / 6</b></div>
+    <div class="pts" style="margin:0"><span class="opt">Bonus mobilité</span><b id="n-mcount" style="font:700 20px 'Barlow Condensed'">0</b></div>
+    <div class="prog" style="margin-top:6px"><i id="n-bar"></i></div>
+  </div>
+  <div class="seg" data-pre="n-"><button class="on" data-s="cal">Le plan</button><button data-s="w1">Sem. 1</button><button data-s="w2">Sem. 2</button><button data-s="mob">Mobilité</button></div>
+  <div class="card note" id="n-who" style="display:none">Choisis d'abord ton nom dans l'onglet <b>Questions</b> : João verra ainsi les séances que tu as faites.</div>
+
+  <div id="n-cal">
+    <div class="card">
+      <h2>4 étapes</h2>
+      <div class="rl"><span>🛋️</span><div><b>24 – 27 déc. · Récupérer</b><br>Pause complète. Après quatre mois de saison, ton corps en a besoin. Bouge pour le plaisir : balade, luge, ski.</div></div>
+      <div class="rl"><span>🔒</span><div><b>28 déc. – 3 jan. · Garder</b><br>3 séances. Moins de volume qu'au club, mais la même intensité : c'est ce qui suffit pour ne rien perdre.</div></div>
+      <div class="rl"><span>🚀</span><div><b>4 – 8 jan. · Préparer janvier</b><br>3 séances un peu plus exigeantes : plus de travail sur une jambe et plus de freinages. C'est le thème de janvier au club : la qualité des appuis.</div></div>
+      <div class="rl"><span>🔋</span><div><b>9 – 10 jan. · Recharger</b><br>Repos. Tu arrives fraîche à la reprise.</div></div>
+    </div>
+    <div class="card">
+      <h2>Mon calendrier</h2>
+      <table class="wk">
+        <tr><td>24 – 27 déc.</td><td>Pause</td></tr>
+        <tr><td>Lun. 28 déc.</td><td>A · Force</td></tr>
+        <tr><td>Mer. 30 déc.</td><td>B · Explosivité et appuis</td></tr>
+        <tr><td>Sam. 2 jan.</td><td>C · Endurance de match</td></tr>
+        <tr><td>Lun. 4 jan.</td><td>A · Force · niveau 2</td></tr>
+        <tr><td>Mer. 6 jan.</td><td>B · Explosivité et appuis · niveau 2</td></tr>
+        <tr><td>Ven. 8 jan.</td><td>C · Endurance de match · niveau 2</td></tr>
+        <tr><td>9 – 10 jan.</td><td>Repos</td></tr>
+        <tr><td>Quand tu veux</td><td>Bonus mobilité · 15 min</td></tr>
+      </table>
+      <p class="opt" style="margin-top:8px">Tu peux déplacer une séance. Une seule règle : <b>au moins un jour de repos entre deux séances</b>.</p>
+    </div>
+    <div class="card">
+      <h2>Bien doser</h2>
+      <div class="rl"><span>💪</span><div><b>Force : « 2 en réserve »</b><br>À la fin de la série, tu pourrais encore en faire 2.</div></div>
+      <div class="rl"><span>🦘</span><div><b>Sauts : « silence et qualité »</b><br>Réception sans bruit, genoux dans l'axe. Prends toute la pause.</div></div>
+      <div class="rl"><span>❤️</span><div><b>Endurance : « 8 sur 10 »</b><br>Tu peux dire un mot, pas une phrase.</div></div>
+      <div class="rl"><span>🩹</span><div><b>Douleur</b><br>Une douleur qui reste ou augmente : tu arrêtes et tu écris à João.</div></div>
+      <div class="rl"><span>😴</span><div><b>Récupérer</b><br>8 à 10 heures de sommeil. Une gourde à chaque séance.</div></div>
+    </div>
+    <div class="card">
+      <h2>Le matériel</h2>
+      <table class="wk">
+        <tr><td>Il te faut</td><td>Ton ballon · un tapis ou une serviette · une chaise solide ou le canapé</td></tr>
+        <tr><td>Si tu as</td><td>Une corde à sauter · une mini-band ou un grand élastique</td></tr>
+      </table>
+      <p class="opt" style="margin-top:8px">Il te manque une corde, une mini-band ou un grand élastique ? <b>Dis-le à João, le club te le prête.</b></p>
+    </div>
+  </div>
+
+  <div id="n-w1" style="display:none"></div>
+  <div id="n-w2" style="display:none"></div>
+  <div id="n-mob" style="display:none">
+    <div class="card">
+      <div class="month">Bonus · quand tu veux</div>
+      <h2>Séance mobilité</h2>
+      <p class="lead" style="margin-bottom:8px">Environ 15 minutes, sur un tapis, près d'un mur et d'une marche. Les jours sans séance ou le soir.</p>
+      <div class="ex"><span class="num">1</span><div><h3>Mollet sur une marche</h3><p>L'avant du pied sur la marche, jambe tendue. Laisse descendre le talon et tiens.</p><span class="dose">2 × 30 s par jambe</span><div class="mu">Gastrocnémiens, soléaire</div></div></div>
+      <div class="ex"><span class="num">2</span><div><h3>Genou au mur</h3><p>Pied à plat face au mur. Avance le genou vers le mur, dans l'axe du 2ᵉ orteil. « Le talon ne décolle jamais. »</p><span class="dose">30 s par jambe</span><div class="mu">Mobilité de la cheville</div></div></div>
+      <div class="ex"><span class="num">3</span><div><h3>Quadriceps à genou</h3><p>Genou arrière au sol, attrape ton pied arrière. « Serre le fessier, ne te cambre pas. »</p><span class="dose">30 s par jambe</span><div class="mu">Quadriceps, fléchisseurs de hanche</div></div></div>
+      <div class="ex"><span class="num">4</span><div><h3>Ischios couchée</h3><p>Sur le dos, serviette ou élastique sous le pied. Monte la jambe tendue, l'autre reste au sol.</p><span class="dose">30 s par jambe</span><div class="mu">Ischio-jambiers</div></div></div>
+      <div class="ex"><span class="num">5</span><div><h3>Fessier en « 4 »</h3><p>Sur le dos, une cheville posée sur le genou opposé. Tire la cuisse du dessous vers ta poitrine.</p><span class="dose">30 s par jambe</span><div class="mu">Grand fessier, piriforme</div></div></div>
+      <div class="ex"><span class="num">6</span><div><h3>90/90 assise</h3><p>Les deux genoux pliés à 90°. Grandis-toi, puis penche le buste vers le tibia de devant.</p><span class="dose">30 s par côté</span><div class="mu">Rotateurs de hanche</div></div></div>
+      <div class="ex"><span class="num">7</span><div><h3>Livre ouvert</h3><p>Couchée sur le côté, genoux pliés, bras tendus devant. Ouvre le bras du dessus vers l'arrière et suis ta main du regard. « Les genoux restent collés. »</p><span class="dose">5 par côté</span><div class="mu">Rotation du haut du dos</div></div></div>
+      <div class="ex"><span class="num">8</span><div><h3>Squat profond tenu</h3><p>Descends le plus bas possible, talons au sol. Les coudes poussent les genoux vers l'extérieur.</p><span class="dose">2 × 20 s</span><div class="mu">Hanches, chevilles</div></div></div>
+      <div class="ex"><span class="num">9</span><div><h3>Posture de l'enfant</h3><p>Fessiers vers les talons, bras allongés devant. Respire lentement par le nez.</p><span class="dose">6 respirations</span><div class="mu">Dos, épaules</div></div></div>
+      <div class="note" style="margin-top:10px">Tension nette, mais <b>jamais de douleur</b>.</div>
+      <button class="btn" id="n-mobdone">J'ai fait la mobilité aujourd'hui</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button class="on" data-v="q"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Questions</button>
+  <button data-v="e"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6l-4 7M12 14l4 7M6 11l6-2 6 2"/></svg>Échauffement</button>
+  <button data-v="r"><svg viewBox="0 0 24 24"><path d="M7 3v8a5 5 0 0 0 5 5h0a3 3 0 0 1 3 3v2"/><path d="M4 21h8"/><circle cx="17" cy="7" r="3"/></svg>Cheville</button>
+  <button data-v="t"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Thèmes</button>
+  <button data-v="g"><svg viewBox="0 0 24 24"><path d="M6 3v14a3 3 0 0 0 6 0V3M12 3v14a3 3 0 0 0 6 0V3"/><path d="M4 3h4M10 3h4M16 3h4M6 11h6M12 13h6"/></svg>Saison</button>
+  <button data-v="n"><svg viewBox="0 0 24 24"><path d="M12 2l3 6h-6zM12 7l4 7H8zM12 13l5 8H7z"/></svg>Noël</button>
+</nav>
+
+<script src="config.js"></script>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const titles={q:['Questionnaire','Chaque mercredi · moins d\'une minute'],e:['Échauffement','Mercredi, match et retour au calme'],r:['Ma routine','Cheville et genou'],t:['Nos thèmes','Ce qu\'on fait, et pourquoi'],n:['Noël','Programme des fêtes'],g:['La saison','Le défi des 5 tubes']};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
+  $('ttl').textContent=titles[b.dataset.v][0];$('sub').textContent=titles[b.dataset.v][1];scrollTo(0,0);
+});
+
+/* ---------- Équipe + nom ---------- */
+const ROSTER={
+  U16:['Azelie S.','Chiara P.','Clothilde P.','Elsa N.','Emilie D.','Emilie V.','Klara R.','Lila-Mae K.','Lisa M.','Malya Y.','Tina Serra','Scarlett Ray N.'],
+  U18:['Adeline H.','Alice P.','Elli K.','Jamie M.','Margot B.','Naledi S.','Ruby B.','Sofia F.','Victoria G.']
+};
+let me=store.get('blonay_me'), pickTeam=null;
+function showWho(){
+  const has=!!me;
+  $('pick').style.display=has?'none':'block';
+  $('whocard').style.display=has?'flex':'none';
+  if(has)$('whoname').textContent=me.nom+' · '+me.equipe+' F';
+  check();
+}
+$('teams').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $('teams').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+  pickTeam=b.dataset.t;
+  $('names').innerHTML=ROSTER[pickTeam].map(n=>`<button>${n}</button>`).join('');
+  $('namesbox').style.display='block';
+  $('names').querySelectorAll('button').forEach(nb=>nb.onclick=()=>{me={equipe:pickTeam,nom:nb.textContent};store.set('blonay_me',me);showWho()});
+});
+$('change').onclick=()=>{me=null;store.del('blonay_me');$('teams').querySelectorAll('button').forEach(x=>x.classList.remove('sel'));$('namesbox').style.display='none';showWho();scrollTo(0,0)};
+
+/* ---------- Questions (mêmes colonnes que la feuille de réponses) ---------- */
+const Q=[
+ {k:'heures',t:'😴 Combien d’heures dors-tu en moyenne par nuit ?',type:'one',o:['Moins de 6 h','6 à 7 h','7 à 8 h','8 à 9 h','Plus de 9 h'],cls:'g1'},
+ {k:'sommeil',t:'🛏️ Comment évalues-tu la qualité de ton sommeil cette semaine ?',type:'scale',a:'😫 Très mal',b:'🤩 Parfaitement'},
+ {k:'energie',t:'⚡ Comment te sens-tu aujourd’hui, en ce moment ?',type:'scale',a:'🪫 Épuisée',b:'🔥 Pleine forme'},
+ {k:'muscles',t:'🦵 Comment se sentent tes muscles aujourd’hui ?',type:'scale',a:'🛑 Douleurs intenses',b:'✨ Aucune douleur'},
+ {k:'moral',t:'🙂 Comment évalues-tu ton moral cette semaine ?',type:'scale',a:'😔 Pas bien',b:'😄 Très bien'},
+ {k:'stress',t:'🧠 Quel a été ton niveau de stress cette semaine (école, vie sociale, etc.) ?',type:'scale',a:'🤯 Extrême',b:'🧘 Sérénité'},
+ {k:'habitudes',t:'🥗 Coche ce qui est vrai pour toi cette semaine',type:'multi',opt:true,o:['J’ai pris un petit-déjeuner tous les matins','J’avais une gourde avec moi à chaque entraînement','J’ai mangé quelque chose dans l’heure qui a suivi les entraînements'],cls:'g1'},
+ {k:'sport',t:'🏃 Combien de séances de sport as-tu faites cette semaine EN PLUS des entraînements de Blonay ?',hint:'École, sélection, autre sport, fitness…',type:'one',o:['Aucune','1','2','3','4 ou plus'],cls:'g5'},
+ {k:'malade',t:'🤒 As-tu été malade cette semaine, ou es-tu malade actuellement ?',type:'one',o:['Non','Oui, mais c’est passé','Oui, en ce moment'],cls:'g1'},
+ {k:'douleur',t:'🩹 Ressens-tu actuellement une douleur ou une gêne physique ?',type:'one',o:['Non','Oui'],cls:'g2',zone:true},
+ {k:'cheville',t:'🦶 Combien de fois cette semaine (depuis lundi) as-tu fait la routine cheville ?',type:'one',o:['0','1','2','3','4','5'],cls:'g6'},
+ {k:'remarques',t:'💬 Des remarques, des questions, un sujet dont tu veux parler ?',type:'text',opt:true}
+];
+const ans={};
+$('qs').innerHTML=Q.map(q=>{
+  let h=`<div class="card"><span class="q">${q.t}${q.opt?' <span class="opt">(facultatif)</span>':''}${q.hint?`<br><span class="opt">${q.hint}</span>`:''}</span>`;
+  if(q.type==='scale')h+=`<div class="grp g5" data-k="${q.k}" data-type="one">${[1,2,3,4,5].map(n=>`<button>${n}</button>`).join('')}</div><div class="q-hint"><span>${q.a}</span><span>${q.b}</span></div>`;
+  else if(q.type==='text')h+=`<textarea id="t-${q.k}" placeholder="Écris ce que tu veux ici."></textarea>`;
+  else h+=`<div class="grp ${q.cls}" data-k="${q.k}" data-type="${q.type}">${q.o.map(o=>`<button>${o}</button>`).join('')}</div>`;
+  if(q.zone)h+=`<input type="text" id="zone" placeholder="📝 Zone et intensité (ex. genou droit 4/10)" style="display:none">`;
+  return h+'</div>';
+}).join('');
+document.querySelectorAll('#qs .grp').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const k=g.dataset.k;
+  if(g.dataset.type==='multi'){b.classList.toggle('sel');ans[k]=[...g.querySelectorAll('.sel')].map(x=>x.textContent)}
+  else{g.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));ans[k]=b.textContent}
+  if(k==='douleur')$('zone').style.display=ans.douleur==='Oui'?'block':'none';
+  check();
+}));
+$('zone').oninput=check;
+function check(){
+  const req=Q.filter(q=>!q.opt).every(q=>ans[q.k]);
+  const z=ans.douleur!=='Oui'||$('zone').value.trim();
+  $('send').disabled=!(me&&req&&z);
+}
+const QKEY='blonay_attente';
+async function post(d){
+  if(typeof SCRIPT_URL==='undefined'||!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL))throw new Error('config');
+  const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+  const j=await r.json(); if(!j.ok)throw new Error(j.erreur||'erreur');
+}
+async function flush(){
+  const q=store.get(QKEY)||[]; const rest=[];
+  for(const d of q){try{await post(d)}catch(e){rest.push(d)}}
+  if(rest.length)store.set(QKEY,rest);else store.del(QKEY);
+  $('pending').style.display=rest.length?'block':'none';
+  $('pending').textContent=rest.length?'Une réponse attend d\'être envoyée : elle partira dès que tu auras internet.':'';
+  return rest.length===0;
+}
+$('send').onclick=async()=>{
+  const d={envoye:new Date().toISOString(),equipe:me.equipe,nom:me.nom,heures:ans.heures,sommeil:ans.sommeil,energie:ans.energie,muscles:ans.muscles,moral:ans.moral,stress:ans.stress,habitudes:ans.habitudes||[],sport:ans.sport,malade:ans.malade,douleur:ans.douleur,zone:ans.douleur==='Oui'?$('zone').value.trim():'',remarques:$('t-remarques').value.trim(),cheville:ans.cheville};
+  $('send').disabled=true;$('send').textContent='Envoi…';
+  const q=store.get(QKEY)||[];q.push(d);store.set(QKEY,q);
+  const ok=await flush();
+  $('send').textContent='Envoyer';
+  $('okn').textContent=me.nom.split(' ')[0];
+  $('okmsg').textContent=ok?'Tes réponses sont envoyées. Seul João les voit. Rien n\'est partagé avec le groupe.':'Pas de connexion pour l\'instant : tes réponses sont gardées sur ton téléphone et partiront automatiquement dès que tu auras internet.';
+  $('qform').style.display='none';$('qok').style.display='block';scrollTo(0,0);
+};
+window.addEventListener('online',flush);flush();
+$('again').onclick=()=>{for(const k in ans)delete ans[k];document.querySelectorAll('#qs .sel').forEach(x=>x.classList.remove('sel'));$('zone').value='';$('zone').style.display='none';$('t-remarques').value='';$('qform').style.display='block';$('qok').style.display='none';check()};
+showWho();
+
+/* ---------- Routine cheville : étapes ---------- */
+const ETAPES={
+ 1:{surface:'Sol',yeux:[],vids:['Single-leg balance','Single-leg balance with ball']},
+ 2:{surface:'Sol',yeux:[1,2,3],vids:['Single-leg balance with closed eyes','Single-leg balance with ball']},
+ 3:{surface:'Coussin (pad)',yeux:[],vids:['Single-leg balance on pad (maison : on a towel)','Single-leg balance with ball']},
+ 4:{surface:'Coussin (pad)',yeux:[1],vids:['Single-leg balance on pad (maison : on a towel)','Single-leg balance with closed eyes','Single-leg balance with ball']}
+};
+function setStage(e){
+  store.set('blonay_etape',e);
+  document.querySelectorAll('#stg button').forEach(b=>b.classList.toggle('on',+b.dataset.e===e));
+  const s=ETAPES[e];
+  $('stginfo').innerHTML=`<b>Surface :</b> ${s.surface}${s.surface!=='Sol'?' <span class="opt">(à la maison : serviette pliée)</span>':''}<br><b>Yeux fermés :</b> ${s.yeux.length?'exercice'+(s.yeux.length>1?'s ':' ')+s.yeux.join(', '):'non'}`;
+  document.querySelectorAll('[data-r="ch"] .ex').forEach(x=>{const t=x.querySelector('.eyes');if(t)t.hidden=!s.yeux.includes(+x.dataset.n)});
+  $('getset').innerHTML='<b>Étape '+e+'</b><br>'+s.vids.map(v=>'<i>'+v+'</i>').join('<br>');
+}
+document.querySelectorAll('#stg button').forEach(b=>b.onclick=()=>setStage(+b.dataset.e));
+setStage(store.get('blonay_etape')||1);
+
+/* ---------- Genou / cheville : genou ---------- */
+document.querySelectorAll('.seg').forEach(seg=>{const pre=seg.dataset.pre||(seg.closest('.view').id==='v-e'?'e-':'r-');const bs=[...seg.querySelectorAll('button')];
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));bs.forEach(x=>$(pre+x.dataset.s).style.display=x===b?'block':'none')});});
+const today=new Date().toISOString().slice(0,10);
+document.querySelectorAll('.list').forEach(L=>{
+  const key='blonay_'+L.dataset.r+'_'+today,st=store.get(key)||[];
+  const cs=[...L.querySelectorAll('.chk')],bar=L.closest('.card').querySelector('.prog i');
+  const upd=()=>{bar.style.width=(cs.filter(c=>c.classList.contains('done')).length/cs.length*100)+'%'};
+  cs.forEach((c,i)=>{if(st[i])c.classList.add('done');c.onclick=()=>{c.classList.toggle('done');store.set(key,cs.map(x=>x.classList.contains('done')));upd()}});upd();
+});
+/* ---------- Nos thèmes ---------- */
+const THEMES=[
+ {id:'force',ic:'🏋️',t:'La force',st:'La base de tout le reste.',what:'La force, c\'est la capacité de tes muscles à produire un effort pour pousser le sol, une charge ou une adversaire.',tx:'Plus tu es forte, plus tu peux sauter haut, accélérer et freiner.',prg:'squat · fente arrière · split squat · pont fessier',why:['Sauter plus haut','Accélération plus rapide','Freiner et résister aux contacts','Protéger les articulations'],rules:['Talons au sol, genoux vers le petit orteil, dos droit.','On ajoute du poids seulement si la technique tient.']},
+ {id:'plio',ic:'🏀',t:'La pliométrie',st:'Un corps qui rebondit comme un ballon.',what:'Des sauts et des mouvements rapides où le muscle agit comme un <b>ressort</b> : il se charge à la réception et restitue l\'énergie tout de suite.',tx:'Un ballon posé doucement ne rebondit pas ; lâché vite, il rebondit haut. Ton corps fait pareil : <b>réception rapide, départ rapide</b>, et tes muscles et tendons rendent l\'énergie.',why:['Sauter plus haut','Partir plus vite','Changer de direction','Protéger genoux et chevilles'],rules:['Rapide au sol, silencieuse à la réception.','Genoux alignés avec les pieds, jamais vers l\'intérieur.']},
+ {id:'inter',ic:'⏱️',t:'Répéter les efforts',st:'Travail intermittent : sprinter encore et encore, sans s\'écrouler.',what:'Un match, c\'est sprint, repos court, sprint. On s\'entraîne à refaire l\'effort sans perdre de vitesse.',tx:'Exemple : 15 secondes de course, 15 secondes de repos, et on recommence.',prg:'sprints courts répétés · sprint–freinage–retour en défense · intermittent 15-15',why:['Tenir tout le match','Rester rapide en fin de match','Mieux récupérer entre les actions','Enchaîner attaque et défense'],rules:['Ton plot, ton rythme : ne regarde pas les autres.','Même vitesse au dernier effort qu\'au premier.']},
+ {id:'gainage',ic:'🧱',t:'Le gainage',st:'Un centre stable, des membres libres.',what:'Gainer, c\'est tenir ton tronc stable pendant que tes bras et tes jambes bougent.',tx:'Un tronc solide transmet la force des jambes vers les bras et résiste aux contacts.',prg:'planche avec touches d\'épaule · Copenhagen · passe rotative au mur',why:['Tenir en duel','Garder l\'équilibre','Transmettre la force des jambes aux bras'],rules:['Le bassin reste immobile : il ne tourne pas, il ne s\'affaisse pas.','Ventre serré, et on respire.']},
+ {id:'recup',ic:'😴',t:'Récupérer',st:'Le corps progresse pendant le repos.',what:'L\'entraînement fatigue le corps. C\'est pendant la récupération qu\'il s\'adapte et progresse.',tx:'Entre 13 et 18 ans, le corps a besoin de <b>8 à 10 heures de sommeil</b> par nuit. Les jeunes sportives et sportifs qui dorment moins de 8 heures se blessent plus souvent.',prgL:'Au quotidien :',prg:'une gourde à chaque entraînement · un petit-déjeuner chaque matin · manger quelque chose dans l\'heure après l\'entraînement · écrans éteints avant de dormir',why:['Moins de fatigue','Moins de blessures','Meilleure mémoire et concentration'],rules:['Une douleur ? Dis-le à João, à Coach Domenico ou dans le questionnaire du mercredi.','La physiothérapeute du club passe une fois par semaine : tu peux lui demander un rendez-vous.']},
+ {id:'pt',ic:'💪',t:'Pousser et tirer',st:'Le haut du corps, en équilibre.',what:'Pousser : éloigner une charge de toi. Tirer : la rapprocher. On travaille toujours les deux ensemble.',tx:'Au basket : pousser pour passer et tenir en duel. On tire autant qu\'on pousse, pour travailler l\'avant et l\'arrière des épaules de la même façon.<br><span class="opt">Pousser : pectoraux · triceps · épaules. Tirer : dos · biceps.</span>',prg:'pompes mains sur le banc · rowing avec élastique accroché à l\'espalier',why:['Haut du corps plus fort','Passes plus puissantes','Plus solide dans les contacts'],rules:['Pompes : le corps reste droit, de la tête aux pieds.','Rowing : épaules basses, on serre les omoplates.']}
+];
+$('tcards').innerHTML=THEMES.map(th=>`<button class="tcard" data-id="${th.id}"><span class="ic">${th.ic}</span><span><b>${th.t}</b><span>${th.st}</span></span><span class="arr">›</span></button>`).join('');
+document.querySelectorAll('.tcard').forEach(b=>b.onclick=()=>{
+  const th=THEMES.find(x=>x.id===b.dataset.id);
+  $('tdetail').innerHTML=`<button class="back" id="tback">‹ Tous les thèmes</button><div class="poster"><h2>${th.t}</h2><div class="st">${th.st}</div><div class="what"><small>C'est quoi ?</small>${th.what}</div><p class="tx">${th.tx}</p>${th.prg?`<div class="prg"><em>${th.prgL||'Au programme :'}</em> ${th.prg}</div>`:''}<div class="why">${th.why.map((w,i)=>`<div><b>${i+1}</b>${w}</div>`).join('')}</div><div class="rules"><small>Nos 2 règles</small>${th.rules.map(r=>`<p>${r}</p>`).join('')}</div></div>`;
+  $('tlist').style.display='none';$('tdetail').style.display='block';scrollTo(0,0);
+  $('tback').onclick=()=>{$('tdetail').style.display='none';$('tlist').style.display='block';scrollTo(0,0)};
+});
+
+/* Minuteur : 30 s d'effort puis 30 s de pause */
+document.querySelectorAll('.timer').forEach(t=>{let id=null;const reset=()=>{clearInterval(id);id=null;t.className='timer';t.textContent='⏱ 30 s'};
+ t.onclick=()=>{if(id)return reset();let s=30,phase='go';t.className='timer run';t.textContent='▶ 30 s';
+  id=setInterval(()=>{s--;if(s>0){t.textContent=(phase==='go'?'▶ ':'Pause ')+s+' s';return}
+   if(phase==='go'){phase='pause';s=30;t.className='timer pause';t.textContent='Pause 30 s'}else{reset();t.textContent='✓ Change de jambe';setTimeout(()=>{if(!id)t.textContent='⏱ 30 s'},2500)}},1000)}});
+
+/* ---------- Défi des 5 tubes (périodisation) ---------- */
+(function(){
+const T=[
+ {k:'force',ic:'🏋️',n:'Force',c:'#14293D',s:45},
+ {k:'vit',ic:'⚡',n:'Vitesse',c:'#C2410C',s:55},
+ {k:'expl',ic:'🏀',n:'Explosivité',c:'#E0912F',s:30},
+ {k:'endu',ic:'❤️',n:'Endurance',c:'#B91C3C',s:20},
+ {k:'gain',ic:'🧱',n:'Gainage',c:'#0E8A7D',s:40}];
+const M=[
+ {m:'Étape 1/5',t:'Décembre',after:{t:'🎄 Vacances de Noël',d:10,x:'Deux semaines sans entraînement : tous les tubes baissent de 10.'}},
+ {m:'Étape 2/5',t:'Janvier'},
+ {m:'Étape 3/5',t:'Février'},
+ {m:'Étape 4/5',t:'Mars',after:{t:'🐣 Vacances de Pâques',d:6,x:'Une pause plus courte : tous les tubes baissent de 6.'}},
+ {m:'Étape 5/5',t:'Avril'}];
+const ZMIN=65,ZMAX=85,GAP=10,K=10,LOSS=6,MAXP=4,SKEY='blonay_tubes';
+let L,P,mi,budget,phase,over,nZero,nOver,lostPts;
+let rec=store.get(SKEY)||{essais:0,gagne:false};
+const r1=x=>Math.round(x);
+function count(){$('g-count').textContent=rec.essais?('Nombre d\'essais : '+rec.essais+(rec.gagne?' · défi réussi ✓':'')):''}
+count();
+function draw(dl){
+  $('g-tubes').innerHTML=T.map((t,i)=>`<div class="tb"><div class="dl ${dl&&dl[i]>0?'up':'dn'}">${dl&&dl[i]?(dl[i]>0?'+':'')+r1(dl[i]):''}</div><div class="tube"><div class="zone"></div><div class="liq" style="background:${t.c};height:${L[i]}%"></div></div><div class="pc">${r1(L[i])}%</div><div class="nm">${t.ic}<br>${t.n}</div>${phase==='alloc'?`<div class="stp"><button data-i="${i}" data-d="1">+</button><b class="${P[i]>MAXP?'warn':''}">${P[i]}</b><button data-i="${i}" data-d="-1">−</button></div>`:''}</div>`).join('');
+  $('g-tubes').querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=+b.dataset.d,used=P.reduce((a,x)=>a+x,0);
+    if(d>0&&used<budget)P[i]++;if(d<0&&P[i]>0)P[i]--;upd()});
+}
+function upd(){
+  const left=budget-P.reduce((a,x)=>a+x,0);
+  $('g-left').textContent=left;$('g-go').disabled=left!==0;draw();
+  const ov=T.filter((t,i)=>P[i]>MAXP).map(t=>t.n);
+  $('g-msg').innerHTML=ov.length?`<div class="ev o">🥵 Attention : plus de ${MAXP} points dans <b>${ov.join(' et ')}</b>. Ça monte vite, mais tu perdras 2 points le mois prochain.</div>`:'';
+}
+function month(){
+  phase='alloc';P=T.map(()=>0);
+  $('g-month').textContent=M[mi].m;$('g-mtitle').textContent=M[mi].t;
+  $('g-go').textContent='Valider '+M[mi].t.toLowerCase();
+  const note=budget<10?`<div class="ev o">🥵 L'équipe est encore fatiguée du mois dernier : seulement <b>${budget} points</b> ce mois-ci.</div>`:'';
+  upd();if(note)$('g-msg').innerHTML=note;scrollTo(0,0);
+}
+function start(){L=T.map(t=>t.s);mi=0;budget=10;nZero=0;nOver=0;lostPts=0;
+  rec.essais++;store.set(SKEY,rec);
+  $('g-intro').style.display='none';$('g-end').style.display='none';$('g-play').style.display='block';month()}
+$('g-start').onclick=start;
+$('g-go').onclick=()=>{
+  if(phase==='alloc'){
+    const dl=T.map((t,i)=>P[i]?K*P[i]*(1-L[i]/100):-Math.min(LOSS,L[i]));
+    L=L.map((v,i)=>Math.min(99,v+dl[i]));
+    over=P.filter(p=>p>MAXP).length;phase='res';
+    const lost=T.filter((t,i)=>!P[i]).map(t=>t.n);
+    nZero+=lost.length;nOver+=over;if(mi<M.length-1)lostPts+=2*over;
+    let h='';
+    if(lost.length)h+=`<div class="ev b">💧 <b>${lost.join(', ')}</b> : aucun point ce mois-ci, ${lost.length>1?'ces tubes ont':'ce tube a'} un peu baissé.</div>`;
+    if(over)h+=`<div class="ev o">🥵 Trop de travail sur le même tube : le mois prochain, tu auras <b>${10-2*over} points</b> au lieu de 10.</div>`;
+    if(!lost.length&&!over)h+=`<div class="ev g">✅ Tous les tubes ont progressé, sans surcharge.</div>`;
+    draw(dl);$('g-msg').innerHTML=h;
+    budget=10-2*over;
+    $('g-go').textContent=M[mi].after?'Continuer':(mi<M.length-1?'Mois suivant : '+M[mi+1].t.toLowerCase():'Place aux playoffs 🏆');
+    $('g-go').disabled=false;
+  }else if(phase==='res'&&M[mi].after){
+    const a=M[mi].after,dl=L.map(v=>-Math.min(a.d,v));L=L.map((v,i)=>v+dl[i]);phase='hol';
+    draw(dl);$('g-msg').innerHTML=`<div class="ev b"><b>${a.t}</b><br>${a.x}</div>`;
+    $('g-go').textContent='Mois suivant : '+M[mi+1].t.toLowerCase();
+  }else{
+    mi++;if(mi<M.length)month();else end();
+  }
+};
+const POSTER=`<div class="poster"><h2>La périodisation</h2><div class="st">Pas seulement quoi entraîner, mais quand l'entraîner.</div>
+   <div class="what"><small>C'est quoi ?</small>Planifier la saison pour que toutes les qualités physiques soient au top en même temps, au moment le plus important.</div>
+   <p class="tx">Le plafond ne disparaît jamais : impossible de tout remplir au maximum en même temps. Ce qui change, c'est la façon d'utiliser la place disponible, et on donne plus de place aux points faibles.</p><p class="tx">Le but n'est pas d'arriver aux playoffs la plus forte, la plus rapide ou la plus endurante, mais dans <b>ta meilleure version combinée</b> : cinq tubes bien remplis et équilibrés.</p>
+   <div class="why"><div><b>1</b>On ne néglige rien : une qualité oubliée se perd.</div><div><b>2</b>En faire trop d'un coup fatigue et expose aux blessures.</div><div><b>3</b>Les pauses font baisser le niveau : on les anticipe.</div><div><b>4</b>Plus le niveau est haut, plus chaque progrès demande d'efforts.</div></div>
+   </div>`;
+function end(){
+  const mn=Math.min(...L),mx=Math.max(...L),gap=r1(mx)-r1(mn);
+  const low=T.filter((t,i)=>r1(L[i])<ZMIN),high=T.filter((t,i)=>r1(L[i])>ZMAX);
+  const win=!low.length&&!high.length&&gap<=GAP;
+  const fin=`<div class="card"><div class="tubes" id="g-fin"></div><div class="leg"><i></i>Zone verte : 65 à 85 %</div><p class="lead" style="margin:8px 0 0">Écart entre le tube le plus haut et le plus bas : <b>${gap} %</b> (maximum ${GAP} %)</p></div>`;
+  let h;
+  if(win){
+    const first=!rec.gagne;rec.gagne=true;store.set(SKEY,rec);
+    h=`<div class="card" style="text-align:center"><div class="month">Mai · Playoffs</div><div class="stars">★★★</div><h2>Équilibre parfait !</h2><p class="lead" style="margin:6px 0 0">Défi réussi en <b>${rec.essais} essai${rec.essais>1?'s':''}</b>. Tes 5 tubes sont dans la zone verte et proches les uns des autres : aucune qualité ne te fera défaut en fin de match.</p></div>${fin}
+    <div class="poster" style="background:var(--navy);border-color:var(--navy);color:#FFF6E9"><h2 style="color:#FDBA74;font-size:36px">🥚 Message secret</h2><p class="tx">La <b>première</b> joueuse qui dira à João, au prochain entraînement :</p><div class="what" style="background:#C2410C;color:#fff;font:800 26px 'Barlow Condensed';text-align:center;letter-spacing:.04em">« Les 5 tubes sont verts ! »</div><p class="tx">et qui lui montrera cet écran <b>remportera une surprise</b>.</p></div>
+    ${POSTER}`;
+  }else{
+    const tips=[];
+    if(low.length)tips.push(`📉 <b>${low.map(t=>t.n).join(', ')}</b> ${low.length>1?'sont':'est'} en dessous de la zone verte. Un tube qui part de loin a besoin de <b>plus de points dès décembre</b>.`);
+    if(high.length)tips.push(`📈 <b>${high.map(t=>t.n).join(', ')}</b> ${high.length>1?'dépassent':'dépasse'} la zone verte : ces points auraient été plus utiles dans un autre tube.`);
+    if(!low.length&&!high.length)tips.push(`📏 Tous tes tubes sont dans la zone verte, mais avec <b>${gap} %</b> d'écart. Rapproche-les : un peu moins de points pour les plus hauts, un peu plus pour les plus bas.`);
+    if(nZero)tips.push(`💧 À ${nZero} reprise${nZero>1?'s':''}, un tube n'a reçu aucun point et a baissé.`);
+    if(lostPts)tips.push(`🥵 Tu as mis plus de 4 points dans un tube à ${nOver} reprise${nOver>1?'s':''} : la fatigue t'a coûté ${lostPts} point${lostPts>1?'s':''}.`);
+    if(rec.essais===2)tips.push(`💡 <b>Indice :</b> commence par les tubes les plus bas (endurance, explosivité). La vitesse est déjà haute au départ : elle a besoin de moins de points.`);
+    if(rec.essais>=3)tips.push(`💡 <b>Gros indice :</b> décembre → 3 points à l'endurance, 3 à l'explosivité, 1 à la vitesse, 2 à la force, 1 au gainage. Janvier et février → 3 à l'endurance, 1 à la vitesse, 2 aux autres. Mars et avril → 2 partout. Puis essaie de comprendre <b>pourquoi</b> ça marche !`);
+    h=`<div class="card" style="text-align:center"><div class="month">Mai · Playoffs · essai n° ${rec.essais}</div><div class="stars">${mn>=55?'★☆☆':'☆☆☆'}</div><h2>Pas encore l'équilibre…</h2><p class="lead" style="margin:6px 0 0">C'est normal : on apprend en se trompant. Regarde ce qui s'est passé, puis relance une saison.</p></div>${fin}
+    <div class="card"><h2>Ce que tu peux améliorer</h2>${tips.map(t=>`<div class="rl"><div>${t}</div></div>`).join('')}</div>`;
+  }
+  $('g-play').style.display='none';
+  $('g-end').innerHTML=h+`<button class="btn" id="g-again" style="background:${win?'var(--navy)':'var(--teal)'}">${win?'Rejouer':'Réessayer'}</button>`;
+  $('g-fin').innerHTML=T.map((t,i)=>`<div class="tb"><div class="tube"><div class="zone"></div><div class="liq" style="background:${t.c};height:${L[i]}%"></div></div><div class="pc">${r1(L[i])}%</div><div class="nm">${t.ic}<br>${t.n}</div></div>`).join('');
+  $('g-end').style.display='block';scrollTo(0,0);count();
+  $('g-again').onclick=start;
+}
+})();
+
+/* ---------- Programme de Noël ---------- */
+(function(){
+const ECH={t:'Échauffement maison · 7 min',x:'Dans un couloir ou sur place : 5 par jambe remplacent le demi-terrain. On va du plus lent au plus rapide, comme le mercredi.',ex:[
+ ['Corde légère ou sautillements','1 min, sur l\'avant du pied'],
+ ['Routine cheville : exercices 1 et 3','30 s par jambe chacun (onglet Cheville)'],
+ ['Genou à la poitrine','5 par jambe'],
+ ['Fente arrière, bras en l\'air','5 par jambe'],
+ ['Charnière sur une jambe','5 par jambe'],
+ ['Fente latérale avec rotation','5 par côté'],
+ ['Hip poppers','10, rapides']]};
+const CALME={t:'Retour au calme · 5 min',x:'Les 5 exercices de l\'onglet <b>Échauffement › Retour au calme</b>.'};
+/* Chaque exercice : n = numéro, h = titre [sem.1, sem.2], p = consigne [sem.1, sem.2], d = dose [sem.1, sem.2], m = muscles, c = phrase-clé, tm = minuteur [effort, pause, [séries sem.1, sem.2]] */
+const S={
+ A:{t:'Séance A · Force',d:['Environ 30 min. Les exercices vont par deux : fais 1a, puis 1b, puis la pause, et recommence.','Environ 30 min. Mêmes paires, avec des variantes plus difficiles et moins de répétitions.'],blocs:[
+  {t:'Force par paires',n:['3 séries · « 2 en réserve » · pause de 60 à 90 s après chaque paire','3 séries · « 2 en réserve » · pause de 90 s après chaque paire'],ex:[
+   {n:'1a',h:['Split squat bulgare','Split squat bulgare « 1 et demi »'],p:['Pied arrière posé sur une chaise ou le canapé. Descends en 3 s, remonte en poussant dans le pied avant.','Descends, remonte à mi-hauteur, redescends, puis remonte en entier : ça fait 1 répétition.'],d:['8 par jambe','6 par jambe'],m:'Cuisses, fessiers',c:'« Le genou avant suit le 2ᵉ orteil. »'},
+   {n:'1b',h:['Pompes','Pompes lentes'],p:['Mains sous les épaules, corps gainé de la tête aux talons. Sur les genoux si tu ne tiens pas la position.','Descends en 4 s, pause de 1 s poitrine près du sol, remonte vite.'],d:['8 à 12','6 à 10'],m:'Pectoraux, bras',c:'« Un bloc de la tête aux talons. »'},
+   {n:'2a',h:['Charnière sur une jambe','Charnière sur une jambe + genou monté'],p:['Ballon tenu devant toi. Le buste part vers l\'avant, la jambe arrière reste tendue. Remonte en serrant le fessier.','Même mouvement. En remontant, monte le genou de la jambe arrière à hauteur de hanche et tiens 2 s sur une jambe.'],d:['8 par jambe','6 par jambe'],m:'Arrière des cuisses, fessiers',c:'« Dos plat, hanches face au sol. »'},
+   {n:'2b',h:['Rowing à un bras, élastique','Rowing à un bras, élastique'],p:['Élastique attaché à une rampe ou au pied d\'un meuble lourd. Position de fente, tire le coude vers l\'arrière. <span class="opt">Sans élastique : couchée sur le ventre, bras en Y puis en T, 6 de chaque.</span>','Même exercice, tiens 2 s coude en arrière, omoplate serrée.'],d:['10 par bras','10 par bras'],m:'Dos, épaules',c:'« Le coude glisse le long des côtes. »'},
+   {n:'3a',h:['Pont jambe tendue, tenu','Pont jambe tendue, tenu'],p:['Sur le dos, un talon posé sur une chaise, jambe presque tendue, l\'autre jambe en l\'air. Monte le bassin et tiens.','Même exercice, plus long.'],d:['20 s par jambe','30 s par jambe'],m:'Arrière des cuisses, fessiers',c:'« Pousse le talon dans la chaise, bassin haut. »'},
+   {n:'3b',h:['Copenhagen court','Copenhagen court'],p:['Planche latérale sur l\'avant-bras, genou du dessus posé sur une chaise, l\'autre jambe glissée dessous. Monte le bassin et tiens.','Même exercice, plus long.'],d:['15 s par côté','20 s par côté'],m:'Adducteurs, abdominaux',c:'« Une ligne droite, de la tête aux genoux. »'}]},
+  {t:'Pour finir',n:['2 séries · 30 s de pause','2 séries · 30 s de pause'],ex:[
+   {n:'4',h:['Planche, touches d\'épaule','Planche, touches d\'épaule, pieds serrés'],p:['En planche sur les mains, touche l\'épaule opposée sans faire bouger le bassin.','Pieds collés : c\'est plus dur de garder le bassin immobile.'],d:['20 au total','20 au total'],m:'Abdominaux, épaules',c:'« Le bassin ne bouge pas. »'}]}]},
+ B:{t:'Séance B · Explosivité et appuis',d:['Environ 30 min. On fait les exercices rapides en premier, quand tu es fraîche.','Environ 30 min. Plus de travail sur une jambe et plus de freinages : on prépare le thème de janvier.'],blocs:[
+  {t:'Pieds rapides',n:['Le plus vite possible, sur l\'avant du pied','Le plus vite possible, sur l\'avant du pied'],ex:[
+   {n:'1',h:['Corde à sauter','Corde à sauter, accélérations'],p:['Alterne pieds joints, course sur place, pied droit, pied gauche. Sans corde, fais les mêmes sauts sans corde.','20 s à vitesse normale, puis 10 s le plus vite possible.'],d:['4 × 30 s','4 × 30 s'],m:'Mollets',tm:[30,30,[4,4]]},
+   {n:'2',h:['Pieds rapides, gauche-droite','Pieds rapides, avant-arrière'],p:['Par-dessus une ligne (ruban, chaussette), de gauche à droite.','Par-dessus une ligne, d\'avant en arrière.'],d:['3 × 10 s','3 × 10 s'],m:'Mollets',c:'« Le moins de temps possible au sol. »',tm:[10,50,[3,3]]},
+   {n:'3',h:['Sprint sur place','Sprint sur place, départ en défense'],p:['Montées de genoux le plus vite possible, bras qui poussent fort. <span class="opt">Ou : corde à sauter le plus vite possible.</span>','Pars de ta position défensive : au bip, montées de genoux le plus vite possible. <span class="opt">Ou : corde à sauter le plus vite possible.</span>'],d:['5 × 5 s','5 × 5 s'],m:'Cuisses, fessiers, mollets',c:'« Pousse fort le sol, genoux hauts. »',tm:[5,40,[5,5]]}]},
+  {t:'Sauts',n:['Pause de 45 à 60 s entre les séries. Si tes réceptions deviennent bruyantes, la série est finie.','Pause de 45 à 60 s entre les séries. Si tes réceptions deviennent bruyantes, la série est finie.'],ex:[
+   {n:'4',h:['Pogos','Pogos sur une jambe'],p:['Petits rebonds rapides sur place, chevilles « raides » comme un ressort.','Les mêmes rebonds, sur une seule jambe.'],d:['4 × 10','3 × 6 par jambe'],m:'Mollets',c:'« Le sol est brûlant. »'},
+   {n:'5',h:['Saut vertical, réception tenue','Saut en longueur, réception tenue'],p:['Saute le plus haut possible, atterris sur 2 pieds et <b>tiens 2 s</b>.','Saute le plus loin possible, freine sur 2 pieds et <b>tiens 2 s</b>.'],d:['4 × 5','4 × 5'],m:'Cuisses, fessiers',c:'« Genoux dans l\'axe des pieds, réception en silence. »'},
+   {n:'6',h:['Saut latéral sur une jambe, tenu','Saut latéral sur une jambe, tenu'],p:['Saute de côté d\'une jambe sur l\'autre et <b>tiens 2 s</b> à chaque réception.','Même exercice, de plus en plus loin.'],d:['3 × 4 par jambe','3 × 4 par jambe'],m:'Fessiers, cuisses',c:'« Le genou ne rentre pas vers l\'intérieur. »'}]},
+  {t:'Appuis avec ballon',n:['Tête haute','Tête haute'],ex:[
+   {n:'7',h:['Dribble en position défensive','Pas chassés, freinage, crossover'],p:['En position basse, 30 s par exercice : main droite, main gauche, crossover, entre les jambes, derrière le dos, 2 dribbles bas + 1 haut.','En dribblant : 2 pas chassés à gauche, freine sur le pied extérieur, crossover, 2 pas chassés à droite, freine, crossover.'],d:['6 × 30 s','6 × 20 s'],m:'Cuisses, fessiers, mollets',c:['« Fesses basses, yeux devant. »','« Freine pied à plat, sur le bord intérieur ; épaules et hanches restent à la même hauteur. »'],tm:[30,10,[6,6]],tm2:[20,20,[6,6]]}]}]},
+ C:{t:'Séance C · Endurance de match',d:['Environ 35 min, à la maison. Au basket, on court, on récupère un peu et on repart : c\'est exactement ce qu\'on travaille ici.','Environ 35 min. Plus long, et avec des changements de direction, comme en match.'],blocs:[
+  {t:'Intermittent 15/15',n:['2 blocs · 3 min de marche sur place entre les deux · effort « 8 sur 10 »','2 blocs · 3 min de marche sur place entre les deux · effort « 8 sur 10 »'],ex:[
+   {n:'1',h:['15/15 sur place','15/15 avec changements de direction'],p:['15 s d\'effort rapide, 15 s de marche sur place. Choisis : corde à sauter rapide, ou montées de genoux. Tu peux alterner.','15 s de pas chassés rapides entre deux repères à 2 ou 3 m (touche le repère avec la main), puis 15 s de marche. <span class="opt">Ou : corde rapide, ou montées de genoux.</span>'],d:['2 blocs de 6 min','2 blocs de 8 min'],m:'Cœur, jambes',c:'« Tu peux dire un mot, pas une phrase. »',tm:[15,15,[12,16]]}]},
+  {t:'Ballon, essoufflée comme en match',n:['8 min, juste après l\'intermittent','8 min, juste après l\'intermittent'],ex:[
+   {n:'2',h:['Avec un panier','Avec un panier'],p:['5 positions × 5 tirs. Après chaque tir, va chercher le ballon en sprint.','5 positions × 5 tirs. Un tir sur deux après un dribble et un arrêt.'],d:['25 tirs','25 tirs'],m:'Adresse',c:'« Même geste, même essoufflée. »'},
+   {n:'2',h:['Sans panier : passes au mur','Sans panier : passes au mur'],p:['Contre un mur solide, 30 s chaque : passe poitrine, passe à une main droite puis gauche, passe à terre.','Même chose, en restant en position défensive basse.'],d:['2 tours','2 tours'],m:'Bras, épaules'}]},
+  {t:'Gainage',n:['2 séries · 30 s de pause','2 séries · 30 s de pause'],ex:[
+   {n:'3',h:['Bird dog','Bird dog, coude-genou'],p:['À quatre pattes, allonge un bras et la jambe opposée. Tiens 2 s.','Même exercice. Entre chaque répétition, le coude et le genou se touchent sous le ventre.'],d:['8 par côté','8 par côté'],m:'Dos, abdominaux, fessiers',c:'« Un verre d\'eau posé sur ton dos. »'},
+   {n:'4',h:['Planche latérale','Planche latérale, jambe levée'],p:['Sur l\'avant-bras, corps aligné, bassin haut.','Même planche, la jambe du dessus levée.'],d:['25 s par côté','25 s par côté'],m:'Abdominaux, fessiers',c:'« Une ligne droite, de la tête aux pieds. »'}]}]}
+};
+const DAYS={1:{A:'Lun. 28 déc.',B:'Mer. 30 déc.',C:'Sam. 2 jan.'},2:{A:'Lun. 4 jan.',B:'Mer. 6 jan.',C:'Ven. 8 jan.'}};
+const NKEY='blonay_noel';let done=store.get(NKEY)||{};
+const pick=(v,w)=>Array.isArray(v)?v[w-1]:v;
+function render(w){
+  return ['A','B','C'].map(k=>{const s=S[k],id=w+k;
+   let h=`<div class="card"><div class="month">${DAYS[w][k]}${w===2?' · niveau 2':''}</div><h2>${s.t}</h2><p class="lead" style="margin-bottom:8px">${s.d[w-1]}</p>`;
+   h+=`<div class="note" style="margin-bottom:6px"><b>${ECH.t}</b><br>${ECH.ex.map(e=>`${e[0]} · <span class="opt">${e[1]}</span>`).join('<br>')}</div>`;
+   s.blocs.forEach(b=>{h+=`<h3 style="font:700 17px 'Barlow Condensed';margin-top:14px">${b.t}</h3><p class="opt">${b.n[w-1]}</p>`;
+    b.ex.forEach(e=>{const T=(w===2&&e.tm2)||e.tm;const tm=T?`<button class="ntimer" data-w="${T[0]}" data-r="${T[1]}" data-n="${T[2][w-1]}">⏱ ${T[0]} s / ${T[1]} s</button>`:'';
+     const c=pick(e.c,w);
+     h+=`<div class="ex"><span class="num">${e.n}</span><div><h3>${e.h[w-1]}</h3><p>${e.p[w-1]}</p>${c?`<p style="color:var(--ink);font-weight:500">${c}</p>`:''}<span class="dose">${e.d[w-1]}</span>${tm}<div class="mu">${pick(e.m,w)}</div></div></div>`});});
+   h+=`<div class="note" style="margin-top:10px"><b>${CALME.t}</b><br>${CALME.x}</div>`;
+   h+=`<button class="btn ndone" data-id="${id}">J'ai fait cette séance</button></div>`;
+   return h}).join('');
+}
+$('n-w1').innerHTML=render(1);$('n-w2').innerHTML=render(2);
+const MKEY='blonay_noel_mob',dLoc=new Date().toLocaleDateString('sv');let mob=store.get(MKEY)||{};
+const NOMS={A:'A · Force',B:'B · Explosivité et appuis',C:'C · Endurance de match'};
+const NQ='blonay_noel_attente';
+// Envoi à João (même adresse que le questionnaire ; gardé en attente si pas d'internet)
+function send(seance,semaine,fait){if(!me)return;const q=store.get(NQ)||[];
+  q.push({type:'noel',envoye:new Date().toISOString(),equipe:me.equipe,nom:me.nom,seance,semaine,fait:fait?'Oui':'Annulé'});store.set(NQ,q);flushN()}
+let busy=false;
+async function flushN(){if(busy)return;busy=true;try{let q;while((q=store.get(NQ)||[]).length){try{await post(q[0])}catch(e){break}const r=store.get(NQ)||[];r.shift();store.set(NQ,r)}}finally{busy=false}}
+window.addEventListener('online',flushN);flushN();
+function who(){$('n-who').style.display=me?'none':'block'}
+document.querySelector('nav [data-v=n]').addEventListener('click',who);
+function count(){const n=Object.values(done).filter(Boolean).length;$('n-count').textContent=n+' / 6';$('n-bar').style.width=(n/6*100)+'%';
+  $('n-mcount').textContent=Object.values(mob).filter(Boolean).length;const md=!!mob[dLoc];$('n-mobdone').textContent=md?'✓ Mobilité faite aujourd\'hui':'J\'ai fait la mobilité aujourd\'hui';$('n-mobdone').style.background=md?'var(--navy)':'';
+  document.querySelectorAll('.ndone').forEach(b=>{const d=!!done[b.dataset.id];b.textContent=d?'✓ Séance faite':'J\'ai fait cette séance';b.style.background=d?'var(--navy)':''})}
+document.querySelectorAll('.ndone').forEach(b=>b.onclick=()=>{if(!me){who();scrollTo(0,0);return}const id=b.dataset.id;done[id]=!done[id];store.set(NKEY,done);count();send(NOMS[id[1]],'Semaine '+id[0],done[id])});
+$('n-mobdone').onclick=()=>{if(!me){who();scrollTo(0,0);return}mob[dLoc]=!mob[dLoc];store.set(MKEY,mob);count();send('Mobilité (bonus)','',mob[dLoc])};
+count();
+/* Minuteur à intervalles : effort / pause × n */
+document.querySelectorAll('.ntimer').forEach(t=>{const W=+t.dataset.w,R=+t.dataset.r,N=+t.dataset.n,lab=t.textContent;let id=null;
+  const stop=x=>{clearInterval(id);id=null;t.className='timer ntimer';t.textContent=x||lab};
+  t.className='timer ntimer';
+  t.onclick=()=>{if(id){stop();return}let rep=1,ph='go',s=W;t.className='timer ntimer run';
+   const show=()=>{t.textContent=(ph==='go'?'▶ ':'Pause ')+s+' s · '+rep+'/'+N};show();
+   id=setInterval(()=>{s--;if(s>0){show();return}
+    if(navigator.vibrate)navigator.vibrate(200);
+    if(ph==='go'){if(rep>=N){stop('✓ Terminé');setTimeout(()=>{if(!id)t.textContent=lab},4000);return}ph='pause';s=R;t.className='timer ntimer pause'}
+    else{ph='go';s=W;rep++;t.className='timer ntimer run'}show()},1000)}});
+})();
+</script>
+</body>
+</html>
