@@ -122,37 +122,166 @@ nav button.on{color:var(--teal)}
 nav{grid-template-columns:repeat(6,1fr)!important}
 nav{padding-left:2px!important;padding-right:2px!important}
 nav button{font-size:10px!important;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;min-width:0}
+
+/* ================= Design 2027 ================= */
+:root{--navy:#14293D;--navy2:#1F3B57;--teal:#0E8A7D;--teal2:#12A594;--orange:#C2410C;--bg:#F3F4F6;--line:#E4E7EB;--sh:0 1px 2px rgba(20,41,61,.06),0 6px 18px rgba(20,41,61,.06)}
+body{background:var(--bg)}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);padding:calc(14px + env(safe-area-inset-top)) 18px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(20,41,61,.18)}
+header .hx{flex:1;min-width:0}
+header h1{font-size:28px;line-height:1;letter-spacing:.01em}
+header p{margin-top:3px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font:700 16px 'Barlow Condensed';color:#fff;letter-spacing:.03em}
+.av[hidden]{display:none}
+.home{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.home svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}
+main{padding:16px 14px}
+.card{border:0;border-radius:18px;box-shadow:var(--sh);animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{border-radius:14px;height:54px;background:linear-gradient(135deg,var(--teal),var(--teal2));box-shadow:0 6px 16px rgba(14,138,125,.28);transition:transform .12s,opacity .2s}
+.btn:active,.grp button:active,.tcard:active,nav button:active{transform:scale(.97)}
+.btn:disabled{box-shadow:none}
+.grp button{transition:background .15s,border-color .15s,color .15s,transform .12s}
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(20,41,61,.06)}
+nav button{position:relative}
+nav button svg{transition:transform .2s}
+nav button.on svg{transform:translateY(-1px)}
+nav button.on::before{content:'';position:absolute;top:2px;left:50%;width:44px;height:30px;margin-left:-22px;border-radius:15px;background:#E2F3F0;z-index:-1}
+nav button{z-index:0}
+.tcard{border:0;box-shadow:var(--sh)}
+.seg{background:#E5E8EC}
+
+/* ---------- Écran d'accueil ---------- */
+#splash{position:fixed;inset:0;z-index:100;background:#0B1825;color:#fff;overflow:hidden;transition:opacity .45s ease,transform .45s ease}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.ph{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.08)}
+.ph.on{opacity:1;animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.sp-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,24,37,.55) 0%,rgba(11,24,37,0) 26%,rgba(11,24,37,.15) 45%,rgba(11,24,37,.88) 72%,#0B1825 100%)}
+.sp-top{position:absolute;top:0;left:0;right:0;padding:calc(18px + env(safe-area-inset-top)) 20px 0;display:flex;justify-content:space-between;align-items:center}
+.sp-club{font:700 15px 'Barlow Condensed';letter-spacing:.2em;text-transform:uppercase}
+.sp-club i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:1px}
+.sp-dots{display:flex;gap:6px}.sp-dots b{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.4);transition:all .3s}.sp-dots b.on{width:20px;background:#fff}
+.sp-bot{position:absolute;left:0;right:0;bottom:0;padding:0 20px calc(22px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+.sp-hi{font:600 15px Inter;opacity:.85;animation:rise .6s .15s ease both}
+.sp-bot h1{font:800 54px/0.9 'Barlow Condensed';text-transform:uppercase;letter-spacing:.01em;margin:6px 0 8px;animation:rise .6s .25s ease both}
+.sp-bot h1 em{font-style:normal;color:#5EE0CF}
+.sp-sub{font-size:14px;opacity:.8;animation:rise .6s .35s ease both}
+.sp-status{display:flex;align-items:center;gap:10px;margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.35;animation:rise .6s .45s ease both}
+.sp-status span{font-size:20px}
+.sp-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:58px;margin-top:14px;border:0;border-radius:16px;background:#fff;color:var(--navy);font:700 17px Inter;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:rise .6s .55s ease both;transition:transform .12s}
+.sp-go:active{transform:scale(.97)}
+.sp-go svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2}
+.sp-chips{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 2px;scrollbar-width:none;animation:rise .6s .65s ease both}
+.sp-chips::-webkit-scrollbar{display:none}
+.sp-chips button{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:600 13px Inter}
+
+/* ---------- Questionnaire pas à pas ---------- */
+.qbar{display:flex;align-items:center;gap:10px;margin:2px 2px 12px}
+.qbar .track{flex:1;height:8px;border-radius:4px;background:#DDE2E7;overflow:hidden}
+.qbar .track i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width .35s ease}
+.qbar b{font:700 15px 'Barlow Condensed';color:var(--mut);min-width:40px;text-align:right}
+#qs>.card,#pick,#qend{display:none}
+#qs>.card.on,#pick.on,#qend.on{display:block;animation:slide .3s ease both}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.step-q{font:700 25px/1.12 'Barlow Condensed';display:block;margin:2px 0 16px;letter-spacing:.005em}
+.step-q .em{display:block;font-size:34px;margin-bottom:6px}
+.step-q .opt{font:400 13px Inter;letter-spacing:0}
+.grp.scale{grid-template-columns:repeat(5,1fr);gap:8px}
+.grp.scale button{height:62px;border-radius:14px;font:700 24px 'Barlow Condensed'}
+.grp.scale button.sel{transform:scale(1.06)}
+.grp.scale button[data-v="1"].sel{background:#C2410C;border-color:#C2410C}
+.grp.scale button[data-v="2"].sel{background:#E0912F;border-color:#E0912F}
+.grp.scale button[data-v="3"].sel{background:#8A9AAB;border-color:#8A9AAB}
+.grp.scale button[data-v="4"].sel{background:#12A594;border-color:#12A594}
+.grp.scale button[data-v="5"].sel{background:#0E8A7D;border-color:#0E8A7D}
+.q-hint{font-size:12px;margin-top:10px}
+.g1 button{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border-radius:14px}
+.g1 button::before{content:'';flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #C9D0D7;background:#fff;transition:all .15s}
+.g1[data-type="multi"] button::before{border-radius:6px}
+.g1 button.sel::before{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230E8A7D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.g5 button,.g6 button,.g2 button{height:54px;border-radius:14px;font-size:16px}
+.qnav{display:flex;gap:10px;margin-top:4px}
+.qnav button{height:52px;border-radius:14px;font:600 15px Inter}
+#qprev{flex:none;width:52px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:22px}
+#qprev:disabled{opacity:.35}
+#qnext{flex:1;border:0;background:var(--navy);color:#fff}
+#qnext:disabled{opacity:.3}
+.who{border-left:4px solid var(--teal);padding:12px 14px}
+.recap{margin:4px 0 12px}
+.recap button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 2px;font:13px Inter;color:var(--mut)}
+.recap button:first-child{border-top:0}
+.recap button b{color:var(--ink);font-weight:600;text-align:right;max-width:55%}
+.recap button b::after{content:' ›';color:var(--teal)}
+.ok{position:relative;overflow:hidden}
+.ok .big{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));display:grid;place-items:center;font-size:0;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.ok .big svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s .35s ease forwards}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.conf{position:absolute;top:40px;left:50%;width:8px;height:12px;border-radius:2px;opacity:0;animation:conf 1.3s ease-out forwards}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<!-- ACCUEIL -->
+<div id="splash">
+  <div class="ph on" style="background-image:url(equipe-1.jpg);background-position:42% 50%"></div>
+  <div class="ph" style="background-image:url(equipe-2.jpg);background-position:50% 50%"></div>
+  <div class="ph" style="background-image:url(equipe-3.jpg);background-position:56% 40%"></div>
+  <div class="sp-shade"></div>
+  <div class="sp-top"><div class="sp-club"><i></i>Blonay Basket</div><div class="sp-dots"><b class="on"></b><b></b><b></b></div></div>
+  <div class="sp-bot">
+    <div class="sp-hi" id="sp-hi">Bienvenue 👋</div>
+    <h1>Prépa<br><em>physique</em></h1>
+    <div class="sp-sub">U16 F · U18 F · Saison 2026/27</div>
+    <div class="sp-status" id="sp-status"></div>
+    <button class="sp-go" id="sp-go"><span id="sp-golab">Répondre au questionnaire</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="sp-chips" id="sp-chips">
+      <button data-v="q">📝 Questions</button><button data-v="e">🔥 Échauffement</button><button data-v="r">🦶 Cheville</button><button data-v="t">📚 Thèmes</button><button data-v="g">🧪 Saison</button><button data-v="n">🎄 Noël</button>
+    </div>
+  </div>
+</div>
+
 <header>
-  <small>Blonay Basket · PF 2026/27</small>
-  <h1 id="ttl">Questionnaire</h1>
-  <p id="sub">Chaque mercredi · moins d'une minute</p>
+  <div class="hx">
+    <small>Blonay Basket · PF 2026/27</small>
+    <h1 id="ttl">Questionnaire</h1>
+    <p id="sub">Chaque mercredi · moins d'une minute</p>
+  </div>
+  <div class="av" id="av" hidden></div>
+  <button class="home" id="homebtn" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button>
 </header>
 <main>
 
 <!-- QUESTIONNAIRE -->
 <section class="view on" id="v-q">
   <div id="qform">
-    <div class="card" id="pick">
-      <span class="q">🏀 Ton équipe</span>
-      <div class="grp g2" id="teams"><button data-t="U16">U16 F</button><button data-t="U18">U18 F</button></div>
-      <div id="namesbox" style="display:none;margin-top:14px">
-        <span class="q">👤 Ton nom</span>
-        <div class="grp g2" id="names"></div>
-      </div>
-    </div>
     <div class="card who" id="whocard" style="display:none">
       <div><span class="opt">Tu réponds en tant que</span><br><b id="whoname"></b></div>
       <button class="link" id="change">Ce n'est pas moi</button>
     </div>
+    <div class="qbar"><div class="track"><i id="qprog"></i></div><b id="qnum"></b></div>
+    <div class="card" id="pick">
+      <span class="step-q"><span class="em">🏀</span>C'est qui ?</span>
+      <span class="q">Ton équipe</span>
+      <div class="grp g2" id="teams"><button data-t="U16">U16 F</button><button data-t="U18">U18 F</button></div>
+      <div id="namesbox" style="display:none;margin-top:16px">
+        <span class="q">Ton nom</span>
+        <div class="grp g2" id="names"></div>
+      </div>
+    </div>
     <div id="qs"></div>
-    <button class="btn" id="send" disabled>Envoyer</button>
+    <div class="card" id="qend">
+      <span class="step-q"><span class="em">✅</span>Tout est bon ?</span>
+      <button class="btn" id="send" disabled>Envoyer à João</button>
+      <p class="lead" style="margin:14px 0 0">Ou touche une ligne pour modifier ta réponse.</p>
+      <div class="recap" id="recap"></div>
+    </div>
+    <div class="qnav" id="qnavbar"><button id="qprev" aria-label="Question précédente">‹</button><button id="qnext">Suivant</button></div>
     <div class="demo" id="pending" style="display:none"></div>
   </div>
   <div class="card ok" id="qok" style="display:none">
-    <div class="big">✓</div>
+    <div class="big"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h2>Merci <span id="okn"></span> !</h2>
     <p class="lead" style="margin-top:6px" id="okmsg">Seul João voit tes réponses. Rien n'est partagé avec le groupe.</p>
     <button class="btn" id="again" style="background:var(--navy)">Retour</button>
@@ -408,6 +537,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
   $('ttl').textContent=titles[b.dataset.v][0];$('sub').textContent=titles[b.dataset.v][1];scrollTo(0,0);
 });
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 
 /* ---------- Équipe + nom ---------- */
 const ROSTER={
@@ -415,58 +545,107 @@ const ROSTER={
   U18:['Adeline H.','Alice P.','Elli K.','Jamie M.','Margot B.','Naledi S.','Ruby B.','Sofia F.','Victoria G.']
 };
 let me=store.get('blonay_me'), pickTeam=null;
+const initials=n=>n.replace(/\./g,'').split(/[\s-]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
 function showWho(){
   const has=!!me;
-  $('pick').style.display=has?'none':'block';
-  $('whocard').style.display=has?'flex':'none';
   if(has)$('whoname').textContent=me.nom+' · '+me.equipe+' F';
+  $('av').hidden=!has;if(has)$('av').textContent=initials(me.nom);
   check();
 }
 $('teams').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  $('teams').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+  buzz();$('teams').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
   pickTeam=b.dataset.t;
   $('names').innerHTML=ROSTER[pickTeam].map(n=>`<button>${n}</button>`).join('');
   $('namesbox').style.display='block';
-  $('names').querySelectorAll('button').forEach(nb=>nb.onclick=()=>{me={equipe:pickTeam,nom:nb.textContent};store.set('blonay_me',me);showWho()});
+  $('names').querySelectorAll('button').forEach(nb=>nb.onclick=()=>{buzz();nb.classList.add('sel');me={equipe:pickTeam,nom:nb.textContent};store.set('blonay_me',me);showWho();setTimeout(()=>go(0),250)});
 });
-$('change').onclick=()=>{me=null;store.del('blonay_me');$('teams').querySelectorAll('button').forEach(x=>x.classList.remove('sel'));$('namesbox').style.display='none';showWho();scrollTo(0,0)};
+$('change').onclick=()=>{me=null;store.del('blonay_me');$('teams').querySelectorAll('button').forEach(x=>x.classList.remove('sel'));$('namesbox').style.display='none';showWho();go(0)};
 
 /* ---------- Questions (mêmes colonnes que la feuille de réponses) ---------- */
 const Q=[
- {k:'heures',t:'😴 Combien d’heures dors-tu en moyenne par nuit ?',type:'one',o:['Moins de 6 h','6 à 7 h','7 à 8 h','8 à 9 h','Plus de 9 h'],cls:'g1'},
- {k:'sommeil',t:'🛏️ Comment évalues-tu la qualité de ton sommeil cette semaine ?',type:'scale',a:'😫 Très mal',b:'🤩 Parfaitement'},
- {k:'energie',t:'⚡ Comment te sens-tu aujourd’hui, en ce moment ?',type:'scale',a:'🪫 Épuisée',b:'🔥 Pleine forme'},
- {k:'muscles',t:'🦵 Comment se sentent tes muscles aujourd’hui ?',type:'scale',a:'🛑 Douleurs intenses',b:'✨ Aucune douleur'},
- {k:'moral',t:'🙂 Comment évalues-tu ton moral cette semaine ?',type:'scale',a:'😔 Pas bien',b:'😄 Très bien'},
- {k:'stress',t:'🧠 Quel a été ton niveau de stress cette semaine (école, vie sociale, etc.) ?',type:'scale',a:'🤯 Extrême',b:'🧘 Sérénité'},
- {k:'habitudes',t:'🥗 Coche ce qui est vrai pour toi cette semaine',type:'multi',opt:true,o:['J’ai pris un petit-déjeuner tous les matins','J’avais une gourde avec moi à chaque entraînement','J’ai mangé quelque chose dans l’heure qui a suivi les entraînements'],cls:'g1'},
- {k:'sport',t:'🏃 Combien de séances de sport as-tu faites cette semaine EN PLUS des entraînements de Blonay ?',hint:'École, sélection, autre sport, fitness…',type:'one',o:['Aucune','1','2','3','4 ou plus'],cls:'g5'},
- {k:'malade',t:'🤒 As-tu été malade cette semaine, ou es-tu malade actuellement ?',type:'one',o:['Non','Oui, mais c’est passé','Oui, en ce moment'],cls:'g1'},
- {k:'douleur',t:'🩹 Ressens-tu actuellement une douleur ou une gêne physique ?',type:'one',o:['Non','Oui'],cls:'g2',zone:true},
- {k:'cheville',t:'🦶 Combien de fois cette semaine (depuis lundi) as-tu fait la routine cheville ?',type:'one',o:['0','1','2','3','4','5'],cls:'g6'},
- {k:'remarques',t:'💬 Des remarques, des questions, un sujet dont tu veux parler ?',type:'text',opt:true}
+ {k:'heures',s:'Heures de sommeil',t:'😴 Combien d’heures dors-tu en moyenne par nuit ?',type:'one',o:['Moins de 6 h','6 à 7 h','7 à 8 h','8 à 9 h','Plus de 9 h'],cls:'g1'},
+ {k:'sommeil',s:'Qualité du sommeil',t:'🛏️ Comment évalues-tu la qualité de ton sommeil cette semaine ?',type:'scale',a:'😫 Très mal',b:'🤩 Parfaitement'},
+ {k:'energie',s:'Énergie',t:'⚡ Comment te sens-tu aujourd’hui, en ce moment ?',type:'scale',a:'🪫 Épuisée',b:'🔥 Pleine forme'},
+ {k:'muscles',s:'Muscles',t:'🦵 Comment se sentent tes muscles aujourd’hui ?',type:'scale',a:'🛑 Douleurs intenses',b:'✨ Aucune douleur'},
+ {k:'moral',s:'Moral',t:'🙂 Comment évalues-tu ton moral cette semaine ?',type:'scale',a:'😔 Pas bien',b:'😄 Très bien'},
+ {k:'stress',s:'Stress',t:'🧠 Quel a été ton niveau de stress cette semaine (école, vie sociale, etc.) ?',type:'scale',a:'🤯 Extrême',b:'🧘 Sérénité'},
+ {k:'habitudes',s:'Habitudes',t:'🥗 Coche ce qui est vrai pour toi cette semaine',type:'multi',opt:true,o:['J’ai pris un petit-déjeuner tous les matins','J’avais une gourde avec moi à chaque entraînement','J’ai mangé quelque chose dans l’heure qui a suivi les entraînements'],cls:'g1'},
+ {k:'sport',s:'Sport en plus',t:'🏃 Combien de séances de sport as-tu faites cette semaine EN PLUS des entraînements de Blonay ?',hint:'École, sélection, autre sport, fitness…',type:'one',o:['Aucune','1','2','3','4 ou plus'],cls:'g5'},
+ {k:'malade',s:'Malade',t:'🤒 As-tu été malade cette semaine, ou es-tu malade actuellement ?',type:'one',o:['Non','Oui, mais c’est passé','Oui, en ce moment'],cls:'g1'},
+ {k:'douleur',s:'Douleur',t:'🩹 Ressens-tu actuellement une douleur ou une gêne physique ?',type:'one',o:['Non','Oui'],cls:'g2',zone:true},
+ {k:'cheville',s:'Routine cheville',t:'🦶 Combien de fois cette semaine (depuis lundi) as-tu fait la routine cheville ?',type:'one',o:['0','1','2','3','4','5'],cls:'g6'},
+ {k:'remarques',s:'Remarques',t:'💬 Des remarques, des questions, un sujet dont tu veux parler ?',type:'text',opt:true}
 ];
 const ans={};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('qs').innerHTML=Q.map(q=>{
-  let h=`<div class="card"><span class="q">${q.t}${q.opt?' <span class="opt">(facultatif)</span>':''}${q.hint?`<br><span class="opt">${q.hint}</span>`:''}</span>`;
-  if(q.type==='scale')h+=`<div class="grp g5" data-k="${q.k}" data-type="one">${[1,2,3,4,5].map(n=>`<button>${n}</button>`).join('')}</div><div class="q-hint"><span>${q.a}</span><span>${q.b}</span></div>`;
+  const i=q.t.indexOf(' '),em=q.t.slice(0,i),tx=q.t.slice(i+1);
+  let h=`<div class="card" data-k="${q.k}"><span class="step-q"><span class="em">${em}</span>${tx}${q.opt?' <span class="opt">(facultatif)</span>':''}${q.hint?`<br><span class="opt">${q.hint}</span>`:''}</span>`;
+  if(q.type==='scale')h+=`<div class="grp scale" data-k="${q.k}" data-type="one">${[1,2,3,4,5].map(n=>`<button data-v="${n}">${n}</button>`).join('')}</div><div class="q-hint"><span>${q.a}</span><span>${q.b}</span></div>`;
   else if(q.type==='text')h+=`<textarea id="t-${q.k}" placeholder="Écris ce que tu veux ici."></textarea>`;
-  else h+=`<div class="grp ${q.cls}" data-k="${q.k}" data-type="${q.type}">${q.o.map(o=>`<button>${o}</button>`).join('')}</div>`;
+  else h+=`<div class="grp ${q.cls}" data-k="${q.k}" data-type="${q.type}">${q.o.map(o=>`<button data-v="${esc(o)}">${o}</button>`).join('')}</div>`;
   if(q.zone)h+=`<input type="text" id="zone" placeholder="📝 Zone et intensité (ex. genou droit 4/10)" style="display:none">`;
   return h+'</div>';
 }).join('');
+
+/* Pas à pas : une question par écran */
+let cur=0;
+const qcards=()=>[...$('qs').children];
+const steps=()=>[...(me?[]:[$('pick')]),...qcards(),$('qend')];
+function stepOk(el){
+  if(el===$('pick'))return !!me;
+  const qi=qcards().indexOf(el);if(qi<0)return true;
+  const q=Q[qi];if(q.opt)return true;if(!ans[q.k])return false;
+  return q.k!=='douleur'||ans.douleur!=='Oui'||!!$('zone').value.trim();
+}
+function updNext(){
+  const el=steps()[cur];if(!el)return;$('qnext').disabled=!stepOk(el);
+  const qi=qcards().indexOf(el),q=Q[qi];
+  const empty=q&&q.opt&&!((ans[q.k]&&ans[q.k].length)||(q.type==='text'&&$('t-'+q.k).value.trim()));
+  $('qnext').textContent=empty?'Passer':'Suivant';
+}
+function go(i){
+  const S=steps();cur=Math.max(0,Math.min(i,S.length-1));const el=S[cur];
+  document.querySelectorAll('#pick,#qs>.card,#qend').forEach(x=>x.classList.toggle('on',x===el));
+  const qi=qcards().indexOf(el),end=el===$('qend');
+  $('qnum').textContent=el===$('pick')?'':(end?'✓':(qi+1)+'/'+Q.length);
+  $('qprog').style.width=(end?100:qi>=0?qi/Q.length*100:0)+'%';
+  $('whocard').style.display=me&&(qi===0||end)?'flex':'none';
+  $('qprev').disabled=cur===0;
+  $('qnext').style.display=end?'none':'';
+  if(end)recap();
+  updNext();scrollTo(0,0);
+}
+function val(q){
+  const a=ans[q.k];
+  if(q.type==='text'){const v=$('t-'+q.k).value.trim();return v?(v.length>28?v.slice(0,28)+'…':v):'—'}
+  if(q.type==='multi')return a&&a.length?a.length+' sur '+q.o.length:'Aucune';
+  if(!a)return '—';
+  if(q.type==='scale')return a+' / 5';
+  if(q.k==='douleur'&&a==='Oui')return 'Oui · '+$('zone').value.trim();
+  return a;
+}
+function recap(){
+  $('recap').innerHTML=Q.map((q,i)=>`<button data-i="${i}"><span>${q.s}</span><b>${esc(val(q))}</b></button>`).join('');
+  $('recap').querySelectorAll('button').forEach(b=>b.onclick=()=>go(steps().indexOf(qcards()[+b.dataset.i])));
+}
+$('qprev').onclick=()=>go(cur-1);
+$('qnext').onclick=()=>go(cur+1);
 document.querySelectorAll('#qs .grp').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  const k=g.dataset.k;
-  if(g.dataset.type==='multi'){b.classList.toggle('sel');ans[k]=[...g.querySelectorAll('.sel')].map(x=>x.textContent)}
-  else{g.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));ans[k]=b.textContent}
-  if(k==='douleur')$('zone').style.display=ans.douleur==='Oui'?'block':'none';
+  const k=g.dataset.k;buzz();
+  if(g.dataset.type==='multi'){b.classList.toggle('sel');ans[k]=[...g.querySelectorAll('.sel')].map(x=>x.dataset.v)}
+  else{g.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));ans[k]=b.dataset.v}
+  if(k==='douleur'){$('zone').style.display=ans.douleur==='Oui'?'block':'none';if(ans.douleur==='Oui')setTimeout(()=>$('zone').focus(),50)}
   check();
+  if(g.dataset.type==='one'&&!(k==='douleur'&&ans.douleur==='Oui')){const card=g.closest('.card');setTimeout(()=>{if(steps()[cur]===card)go(cur+1)},320)}
 }));
 $('zone').oninput=check;
+$('t-remarques').oninput=updNext;
 function check(){
   const req=Q.filter(q=>!q.opt).every(q=>ans[q.k]);
   const z=ans.douleur!=='Oui'||$('zone').value.trim();
   $('send').disabled=!(me&&req&&z);
+  updNext();
 }
 const QKEY='blonay_attente';
 async function post(d){
@@ -482,19 +661,28 @@ async function flush(){
   $('pending').textContent=rest.length?'Une réponse attend d\'être envoyée : elle partira dès que tu auras internet.':'';
   return rest.length===0;
 }
+function confetti(box){
+  const C=['#0E8A7D','#12A594','#C2410C','#E0912F','#14293D','#5EE0CF'];
+  for(let i=0;i<28;i++){const s=document.createElement('i');s.className='conf';const a=Math.random()*Math.PI*2,d=90+Math.random()*120;
+    s.style.cssText=`background:${C[i%C.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+60}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.15}s`;
+    box.appendChild(s);setTimeout(()=>s.remove(),1600)}
+}
 $('send').onclick=async()=>{
   const d={envoye:new Date().toISOString(),equipe:me.equipe,nom:me.nom,heures:ans.heures,sommeil:ans.sommeil,energie:ans.energie,muscles:ans.muscles,moral:ans.moral,stress:ans.stress,habitudes:ans.habitudes||[],sport:ans.sport,malade:ans.malade,douleur:ans.douleur,zone:ans.douleur==='Oui'?$('zone').value.trim():'',remarques:$('t-remarques').value.trim(),cheville:ans.cheville};
   $('send').disabled=true;$('send').textContent='Envoi…';
   const q=store.get(QKEY)||[];q.push(d);store.set(QKEY,q);
+  store.set('blonay_dernier',d.envoye);
   const ok=await flush();
-  $('send').textContent='Envoyer';
+  $('send').textContent='Envoyer à João';
   $('okn').textContent=me.nom.split(' ')[0];
   $('okmsg').textContent=ok?'Tes réponses sont envoyées. Seul João les voit. Rien n\'est partagé avec le groupe.':'Pas de connexion pour l\'instant : tes réponses sont gardées sur ton téléphone et partiront automatiquement dès que tu auras internet.';
   $('qform').style.display='none';$('qok').style.display='block';scrollTo(0,0);
+  if(navigator.vibrate)try{navigator.vibrate([20,40,20])}catch(e){}
+  confetti($('qok'));
 };
 window.addEventListener('online',flush);flush();
-$('again').onclick=()=>{for(const k in ans)delete ans[k];document.querySelectorAll('#qs .sel').forEach(x=>x.classList.remove('sel'));$('zone').value='';$('zone').style.display='none';$('t-remarques').value='';$('qform').style.display='block';$('qok').style.display='none';check()};
-showWho();
+$('again').onclick=()=>{for(const k in ans)delete ans[k];document.querySelectorAll('#qs .sel').forEach(x=>x.classList.remove('sel'));$('zone').value='';$('zone').style.display='none';$('t-remarques').value='';$('qform').style.display='block';$('qok').style.display='none';check();go(0)};
+showWho();go(0);
 
 /* ---------- Routine cheville : étapes ---------- */
 const ETAPES={
@@ -735,6 +923,40 @@ document.querySelectorAll('.ntimer').forEach(t=>{const W=+t.dataset.w,R=+t.datas
     if(navigator.vibrate)navigator.vibrate(200);
     if(ph==='go'){if(rep>=N){stop('✓ Terminé');setTimeout(()=>{if(!id)t.textContent=lab},4000);return}ph='pause';s=R;t.className='timer ntimer pause'}
     else{ph='go';s=W;rep++;t.className='timer ntimer run'}show()},1000)}});
+})();
+
+/* ---------- Écran d'accueil ---------- */
+(function(){
+const sp=$('splash'),phs=[...sp.querySelectorAll('.ph')],dots=[...sp.querySelectorAll('.sp-dots b')];
+let k=0,tm=null;
+function rot(){phs[k].classList.remove('on');dots[k].classList.remove('on');k=(k+1)%phs.length;
+  const p=phs[k];p.classList.remove('on');void p.offsetWidth;p.classList.add('on');dots[k].classList.add('on')}
+const now=new Date(),M=now.getMonth(),D=now.getDate();
+const noel=(M===11&&D>=24)||(M===0&&D<=10);
+function lundi(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime()}
+let target='q';
+function fill(){
+  const m=store.get('blonay_me');
+  $('sp-hi').textContent=m?'Salut '+m.nom.split(' ')[0]+' 👋':'Bienvenue 👋';
+  const last=store.get('blonay_dernier'),fait=last&&lundi(last)===lundi(now);
+  let ic,tx;
+  if(noel){
+    const n=Object.values(store.get('blonay_noel')||{}).filter(Boolean).length;
+    target='n';ic='🎄';tx=`<b>Programme des fêtes</b><br>${n} / 6 séances faites`;$('sp-golab').textContent='Ouvrir le programme de Noël';
+  }else if(fait){
+    target='q';ic='✅';tx='<b>Questionnaire envoyé cette semaine.</b><br>Merci, à mercredi prochain !';$('sp-golab').textContent='Entrer';
+  }else{
+    target='q';ic='📝';tx=now.getDay()===3?'<b>C\'est mercredi !</b><br>Le questionnaire t\'attend : moins d\'une minute.':'<b>Questionnaire de la semaine</b><br>Pas encore envoyé.';
+    $('sp-golab').textContent='Répondre au questionnaire';
+  }
+  $('sp-status').innerHTML=`<span>${ic}</span><div>${tx}</div>`;
+}
+function open(v){document.querySelector('nav [data-v="'+v+'"]').click();clearInterval(tm);sp.classList.add('out');setTimeout(()=>{sp.style.display='none'},460)}
+function show(){fill();sp.style.display='block';void sp.offsetWidth;sp.classList.remove('out');clearInterval(tm);tm=setInterval(rot,4500)}
+$('sp-go').onclick=()=>open(target);
+$('sp-chips').querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.v));
+$('homebtn').onclick=show;
+show();
 })();
 </script>
 </body>
