@@ -219,6 +219,96 @@ nav button{z-index:0}
 @keyframes draw{to{stroke-dashoffset:0}}
 .conf{position:absolute;top:40px;left:50%;width:8px;height:12px;border-radius:2px;opacity:0;animation:conf 1.3s ease-out forwards}
 @keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+
+/* ---------- Pourquoi le mercredi ---------- */
+.hero{background:linear-gradient(150deg,#14293D,#1F3B57);color:#fff;border-radius:20px;padding:22px 18px 18px;margin-bottom:12px;box-shadow:var(--sh);animation:rise .35s ease both}
+.hero small{font:700 13px 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;color:#FDBA74}
+.hero .n{font:800 88px/.85 'Barlow Condensed';color:#5EE0CF;margin-top:8px}
+.hero .n span{font-size:28px;color:#fff;margin-left:6px;letter-spacing:.02em}
+.hero h2{font:800 30px/1 'Barlow Condensed';text-transform:uppercase;margin-top:10px}
+.hero h2 em{font-style:normal;color:#FDBA74}
+.hero p{font-size:14px;line-height:1.45;opacity:.9;margin-top:10px}
+.wkstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px}
+.wkstrip div{text-align:center;font:600 10px Inter;color:rgba(255,255,255,.85)}
+.wkstrip i{height:48px;border-radius:10px;margin-bottom:4px;font-style:normal;font-size:17px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.wkstrip i.bk{background:rgba(255,255,255,.2)}
+.wkstrip i.pf{background:#C2410C;box-shadow:0 0 0 2px #FDBA74;animation:pulse 1.8s ease-in-out infinite}
+.wkstrip i.mt{background:rgba(94,224,207,.32)}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(253,186,116,.35)}}
+.wkleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;margin-top:10px;color:rgba(255,255,255,.85)}
+.wkleg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.miss{margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}
+.miss .sl{display:flex;gap:5px;flex:none}
+.miss .sl i{width:26px;height:26px;border-radius:8px;border:2px dashed #5EE0CF;display:grid;place-items:center;font-style:normal;font-size:13px}
+.sect{font:700 13px 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:20px 4px 8px}
+.acts{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 10px;padding:0 14px 2px;scrollbar-width:none}
+.acts::-webkit-scrollbar{display:none}
+.acts button{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font:600 13px Inter;color:var(--ink);transition:all .15s}
+.acts button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.blk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.blk div{border-radius:14px;padding:11px 12px;background:#F3F4F6;color:#9AA5B1;font:700 17px/1.05 'Barlow Condensed';transition:all .3s}
+.blk div span{display:block;font-size:20px;margin-bottom:3px;filter:grayscale(1);opacity:.5;transition:all .3s}
+.blk div.on{background:#C2410C;color:#fff;transform:scale(1.02)}
+.blk div.on span{filter:none;opacity:1}
+.whyl{margin-top:12px}
+.whyl p{font-size:14px;line-height:1.45;padding:9px 0;border-top:1px solid var(--line);animation:rise .3s ease both}
+.whyl p:first-child{border-top:0}
+.whyl p b{color:var(--orange)}
+.facts{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 6px;scrollbar-width:none}
+.facts::-webkit-scrollbar{display:none}
+.fact{flex:0 0 78%;scroll-snap-align:center;background:#fff;border-radius:18px;box-shadow:var(--sh);padding:18px 16px;display:flex;flex-direction:column}
+.fact .big3{font:800 60px/.9 'Barlow Condensed';color:var(--orange)}
+.fact h3{font:700 21px/1.1 'Barlow Condensed';margin-top:6px}
+.fact p{font-size:13.5px;line-height:1.45;color:#33414F;margin-top:8px}
+.fact .who2{font-size:11px;color:var(--mut);margin-top:auto;padding-top:10px}
+.fdots{display:flex;justify-content:center;gap:6px;margin:8px 0 4px}
+.fdots b{width:7px;height:7px;border-radius:4px;background:#C9D0D7;transition:all .3s}.fdots b.on{width:18px;background:var(--orange)}
+.bars{margin-top:12px}
+.bars .r{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px}
+.bars .r span{flex:none;width:96px;color:var(--mut);line-height:1.2}
+.bars .r .t{flex:1;height:16px;border-radius:5px;background:#F1F2F4;overflow:hidden}
+.bars .r .t i{display:block;height:100%;border-radius:5px;background:#C2410C;width:0;transition:width 1s ease}
+.bars .r .t i.g{background:var(--teal)}
+.bars .r b{flex:none;width:34px;text-align:right;font:700 15px 'Barlow Condensed'}
+.picto{display:flex;gap:16px;margin-top:12px}
+.picto div{font-size:11px;color:var(--mut);text-align:center}
+.picto div p{font-size:26px;margin:0 0 2px;letter-spacing:2px}
+.dose4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 10px}
+.dose4 button{height:74px;border-radius:14px;border:2px dashed #C9D0D7;background:#fff;font:600 11px Inter;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all .2s}
+.dose4 button span{font-size:22px;filter:grayscale(1);opacity:.45}
+.dose4 button.done{border:2px solid var(--teal);background:#E6F3F1;color:var(--teal)}
+.dose4 button.done span{filter:none;opacity:1}
+.dose4 button.pf.done{border-color:#C2410C;background:#FFF1E6;color:#C2410C}
+.dmsg{font-size:14px;line-height:1.45;font-weight:500}
+.streak{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.streak b{font:700 26px 'Barlow Condensed';color:var(--ink)}
+.feat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:18px;padding:18px 16px;margin-bottom:12px;background:linear-gradient(135deg,#C2410C,#E0602A);color:#fff;font-family:Inter;box-shadow:0 8px 20px rgba(194,65,12,.25)}
+.feat b{display:block;font:800 24px/1 'Barlow Condensed';text-transform:uppercase}
+.feat span{font-size:13px;opacity:.92}
+.feat .ic{flex:none;font-size:30px}
+.feat .arr{margin-left:auto;font-size:24px}
+.okfact{text-align:left;background:#FFF6E9;border-radius:14px;padding:14px;margin:14px 0 4px}
+.okfact small{font:700 12px 'Barlow Condensed';letter-spacing:.14em;text-transform:uppercase;color:#C2410C}
+.okfact .bf{font:800 40px/.9 'Barlow Condensed';color:#C2410C;margin-top:4px}
+.okfact p{font-size:13.5px;line-height:1.45;margin-top:6px;color:var(--ink)}
+.okfact button{border:0;background:none;color:#C2410C;font:700 13px Inter;margin-top:8px;padding:0}
+.brain{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.brain .col{border-radius:16px;padding:14px 10px;text-align:center;font-size:12.5px;line-height:1.3}
+.brain .col span{font-size:34px;display:block}
+.brain .col b{display:block;font:800 22px 'Barlow Condensed';text-transform:uppercase;margin:2px 0}
+.brain .col i{display:block;font-style:normal;font-size:16px;opacity:.6;margin:2px 0}
+.brain .col p{font-weight:600}
+.brain .bad{background:#F1F2F4;color:#6B7785}
+.brain .good{background:#E6F3F1;color:#0B6E63}
+.brain .good u{text-decoration-color:var(--teal);text-decoration-thickness:2px}
+.reps{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:var(--mut);line-height:1.35}
+.reps b{flex:none;font:800 40px 'Barlow Condensed';color:var(--orange)}
+.fact h3{font-size:22px}
+.fact p{font-size:14px}
+.focus{display:flex;gap:12px;align-items:center;margin-top:10px;background:#FFF1E6;border-left:4px solid #C2410C;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4}.focus span{font-size:28px}.focus b{font:800 19px 'Barlow Condensed';text-transform:uppercase;color:#C2410C}
+details.src{font-size:11.5px;color:var(--mut);line-height:1.45;margin:16px 4px 4px}
+details.src summary{font-weight:600;cursor:pointer}
+details.src li{margin:6px 0 0 16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -237,7 +327,7 @@ nav button{z-index:0}
     <div class="sp-status" id="sp-status"></div>
     <button class="sp-go" id="sp-go"><span id="sp-golab">Répondre au questionnaire</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <div class="sp-chips" id="sp-chips">
-      <button data-v="q">📝 Questions</button><button data-v="e">🔥 Échauffement</button><button data-v="r">🦶 Cheville</button><button data-v="t">📚 Thèmes</button><button data-v="g">🧪 Saison</button><button data-v="n">🎄 Noël</button>
+      <button data-v="q">📝 Questions</button><button data-v="m">💪 Pourquoi ?</button><button data-v="e">🔥 Échauffement</button><button data-v="r">🦶 Cheville</button><button data-v="t">📚 Thèmes</button><button data-v="g">🧪 Saison</button><button data-v="n">🎄 Noël</button>
     </div>
   </div>
 </div>
@@ -283,6 +373,7 @@ nav button{z-index:0}
   <div class="card ok" id="qok" style="display:none">
     <div class="big"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h2>Merci <span id="okn"></span> !</h2>
+    <div class="okfact" id="okfact"></div>
     <p class="lead" style="margin-top:6px" id="okmsg">Seul João voit tes réponses. Rien n'est partagé avec le groupe.</p>
     <button class="btn" id="again" style="background:var(--navy)">Retour</button>
   </div>
@@ -352,6 +443,7 @@ nav button{z-index:0}
     <h2>La routine du mercredi</h2>
     <p class="lead">Toujours les mêmes 8 exercices, dans le même ordre. Environ 10 minutes, par vagues de 5. Elle élève la température des muscles et prépare les articulations aux mouvements du basket.</p>
     <div class="note">L'ordre ne change jamais : on va du plus lent au plus rapide. Les deux derniers exercices sont les plus vifs.</div>
+    <div class="focus"><span>🎯</span><div><b>Concentrée, à chaque répétition.</b><br>Genoux alignés, dos droit. Le geste juste avant la vitesse.</div></div>
   </div>
   <div class="card">
     <div>
@@ -401,9 +493,40 @@ nav button{z-index:0}
   </div>
 </section>
 
+<!-- POURQUOI LE MERCREDI -->
+<section class="view" id="v-m">
+  <div class="hero">
+    <small>Ta semaine</small>
+    <div class="n">45<span>MIN</span></div>
+    <h2>La base.<br><em>Pas assez.</em></h2>
+    <div class="wkstrip" id="m-wk"></div>
+    <div class="wkleg"><span><b style="background:rgba(255,255,255,.35)"></b>Basket</span><span><b style="background:#C2410C"></b>Prépa physique</span><span><b style="background:rgba(94,224,207,.6)"></b>Match</span></div>
+    <div class="miss"><div class="sl"><i>?</i><i>?</i><i>?</i></div><div><b>3 routines</b> manquent. Elles sont à toi.</div></div>
+  </div>
+
+  <div class="sect">Ce que ça change</div>
+  <div class="facts" id="m-facts"></div>
+  <div class="fdots" id="m-dots"></div>
+
+  <div class="sect">Ma dose de la semaine</div>
+  <div class="card">
+    <div class="dose4" id="m-dose"></div>
+    <div class="dmsg" id="m-dmsg"></div>
+    <div class="streak"><b id="m-streak">0</b><div id="m-stx">semaine complète d'affilée</div><button class="link" id="m-rout" style="margin-left:auto">Ma routine ›</button></div>
+  </div>
+
+  <details class="src"><summary>Les études</summary><ul>
+    <li>Webster &amp; Hewett 2018, J Orthop Res 36:2696. doi:10.1002/jor.24043</li>
+    <li>Sugimoto et al. 2014, Sports Med 44:551. doi:10.1007/s40279-013-0135-9</li>
+    <li>McGuine &amp; Keene 2006, Am J Sports Med 34:1103. doi:10.1177/0363546505284191</li>
+    <li>Lesinski et al. 2016, Br J Sports Med 50:781. doi:10.1136/bjsports-2015-095497</li>
+  </ul></details>
+</section>
+
 <!-- NOS THEMES -->
 <section class="view" id="v-t">
   <div id="tlist">
+    <button class="feat" id="t-feat"><span class="ic">💪</span><span><b>Pourquoi le mercredi ?</b><span>Ce que la prépa change pour toi, en chiffres.</span></span><span class="arr">›</span></button>
     <div class="card"><h2>Notre entraînement</h2><p class="lead" style="margin:0">Ce qu'on fait le mercredi, et pourquoi. Touche un thème pour l'ouvrir.</p></div>
     <div id="tcards"></div>
   </div>
@@ -531,12 +654,14 @@ nav button{z-index:0}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const titles={q:['Questionnaire','Chaque mercredi · moins d\'une minute'],e:['Échauffement','Mercredi, match et retour au calme'],r:['Ma routine','Cheville et genou'],t:['Nos thèmes','Ce qu\'on fait, et pourquoi'],n:['Noël','Programme des fêtes'],g:['La saison','Le défi des 5 tubes']};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
-  $('ttl').textContent=titles[b.dataset.v][0];$('sub').textContent=titles[b.dataset.v][1];scrollTo(0,0);
-});
+const titles={q:['Questionnaire','Chaque mercredi · moins d\'une minute'],e:['Échauffement','Mercredi, match et retour au calme'],r:['Ma routine','Cheville et genou'],m:['Pourquoi le mercredi ?','Ce que la prépa change pour toi'],t:['Nos thèmes','Ce qu\'on fait, et pourquoi'],n:['Noël','Programme des fêtes'],g:['La saison','Le défi des 5 tubes']};
+function showV(v){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  $('ttl').textContent=titles[v][0];$('sub').textContent=titles[v][1];scrollTo(0,0);
+  if(v==='m'&&window.mInit)mInit();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showV(b.dataset.v));
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 
 /* ---------- Équipe + nom ---------- */
@@ -676,7 +801,7 @@ $('send').onclick=async()=>{
   $('send').textContent='Envoyer à João';
   $('okn').textContent=me.nom.split(' ')[0];
   $('okmsg').textContent=ok?'Tes réponses sont envoyées. Seul João les voit. Rien n\'est partagé avec le groupe.':'Pas de connexion pour l\'instant : tes réponses sont gardées sur ton téléphone et partiront automatiquement dès que tu auras internet.';
-  $('qform').style.display='none';$('qok').style.display='block';scrollTo(0,0);
+  $('qform').style.display='none';$('okfact').innerHTML=okFact();$('qok').style.display='block';scrollTo(0,0);$('okgo').onclick=()=>showV('m');
   if(navigator.vibrate)try{navigator.vibrate([20,40,20])}catch(e){}
   confetti($('qok'));
 };
@@ -712,6 +837,54 @@ document.querySelectorAll('.list').forEach(L=>{
   const upd=()=>{bar.style.width=(cs.filter(c=>c.classList.contains('done')).length/cs.length*100)+'%'};
   cs.forEach((c,i)=>{if(st[i])c.classList.add('done');c.onclick=()=>{c.classList.toggle('done');store.set(key,cs.map(x=>x.classList.contains('done')));upd()}});upd();
 });
+
+/* ---------- Pourquoi le mercredi ---------- */
+const FACTS=[
+ {big:'−50 %',h:'de ruptures des croisés',p:'avec un programme de prévention.',viz:'picto'},
+ {big:'1× < 3×',h:'Plus souvent = mieux protégée',p:'Risque de rupture des croisés :',viz:'freq',ok:'La prévention protège plus si tu la fais plusieurs fois par semaine.'},
+ {big:'−44 %',h:'d\'entorses de cheville',p:'avec des exercices d\'équilibre.'},
+ {big:'↑↑',h:'Plus forte = plus haut, plus vite',p:'Effet du renforcement chez les jeunes athlètes :',viz:'perf',ok:'Le renforcement améliore la force, la détente et le sprint.'}
+];
+const VIZ={
+ picto:`<div class="picto"><div><p>🔴🔴</p>Sans</div><div><p>🔴⚪</p>Avec</div></div>`,
+ freq:`<div class="bars"><div class="r"><span>Rien</span><div class="t"><i data-w="100"></i></div><b>100</b></div><div class="r"><span>1× / semaine</span><div class="t"><i data-w="62"></i></div><b>62</b></div><div class="r"><span>Plusieurs fois</span><div class="t"><i class="g" data-w="35"></i></div><b>35</b></div></div>`,
+ perf:`<div class="bars"><div class="r"><span>Force</span><div class="t"><i class="g" data-w="90"></i></div><b>↑↑</b></div><div class="r"><span>Détente</span><div class="t"><i class="g" data-w="85"></i></div><b>↑↑</b></div><div class="r"><span>Sprint</span><div class="t"><i class="g" data-w="55"></i></div><b>↑</b></div><div class="r"><span>Appuis</span><div class="t"><i class="g" data-w="55"></i></div><b>↑</b></div></div>`
+};
+const wkKey=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10)};
+function okFact(){
+  const i=Math.floor(Date.now()/(7*864e5))%FACTS.length,f=FACTS[i];
+  return `<small>Le savais-tu ?</small><div class="bf">${f.big}</div><p><b>${f.h}</b>${f.ok?'. '+f.ok:' '+f.p}</p><button id="okgo">Pourquoi le mercredi ? ›</button>`;
+}
+let mDone=false;
+window.mInit=function(){
+  const m=store.get('blonay_me'),eq=m?m.equipe:'U16';
+  const train=eq==='U18'?[2,3,4,5]:[1,3,4,5];
+  $('m-wk').innerHTML=['Lu','Ma','Me','Je','Ve','Sa','Di'].map((d,i)=>{const n=i+1;let c='',ic='';
+    if(n===3){c='pf';ic='💪'}else if(train.includes(n)){c='bk';ic='🏀'}else if(n>=6){c='mt';ic=n===6?'🏆':''}
+    return `<div><i class="${c}">${ic}</i>${d}</div>`}).join('');
+  doseDraw();
+  if(mDone)return;mDone=true;
+  // Faits
+  $('m-facts').innerHTML=FACTS.map(f=>`<div class="fact"><div class="big3">${f.big}</div><h3>${f.h}</h3><p>${f.p}</p>${f.viz?VIZ[f.viz]:''}</div>`).join('');
+  $('m-dots').innerHTML=FACTS.map((_,i)=>`<b class="${i?'':'on'}"></b>`).join('');
+  const fx=$('m-facts'),bars=()=>{fx.querySelectorAll('.fact').forEach(c=>{const r=c.getBoundingClientRect();if(r.left<innerWidth*.8&&r.right>innerWidth*.2)c.querySelectorAll('.t i').forEach(i=>i.style.width=i.dataset.w+'%')})};
+  fx.addEventListener('scroll',()=>{const i=Math.round(fx.scrollLeft/(fx.firstElementChild.offsetWidth+10));$('m-dots').querySelectorAll('b').forEach((b,j)=>b.classList.toggle('on',j===i));bars()},{passive:true});
+  setTimeout(bars,400);
+  $('m-rout').onclick=()=>showV('r');
+};
+function doseDraw(){
+  const k='blonay_dose_'+wkKey(new Date()),st=store.get(k)||[false,false,false,false];
+  const lab=[['💪','Mercredi'],['🦶','Routine'],['🦶','Routine'],['🦶','Routine']];
+  $('m-dose').innerHTML=lab.map((l,i)=>`<button class="${i?'':'pf '}${st[i]?'done':''}" data-i="${i}"><span>${l[0]}</span>${l[1]}</button>`).join('');
+  $('m-dose').querySelectorAll('button').forEach(b=>b.onclick=()=>{buzz();st[+b.dataset.i]=!st[+b.dataset.i];store.set(k,st);doseDraw()});
+  const n=st.filter(Boolean).length,r=st.slice(1).filter(Boolean).length;
+  $('m-dmsg').innerHTML=n===4?'🔥 <b>Dose complète !</b>':`Encore <b>${4-n}</b> case${4-n>1?'s':''}.`;
+  // Semaines complètes d'affilée (la semaine en cours compte si elle est complète)
+  let s=0,d=new Date();if(n<4)d.setDate(d.getDate()-7);
+  for(let g=0;g<60;g++){const x=store.get('blonay_dose_'+wkKey(d));if(x&&x.every(Boolean)){s++;d.setDate(d.getDate()-7)}else break}
+  $('m-streak').textContent=s;$('m-stx').textContent=s>1?'semaines complètes d\'affilée':'semaine complète d\'affilée';
+}
+$('t-feat').onclick=()=>showV('m');
 /* ---------- Nos thèmes ---------- */
 const THEMES=[
  {id:'force',ic:'🏋️',t:'La force',st:'La base de tout le reste.',what:'La force, c\'est la capacité de tes muscles à produire un effort pour pousser le sol, une charge ou une adversaire.',tx:'Plus tu es forte, plus tu peux sauter haut, accélérer et freiner.',prg:'squat · fente arrière · split squat · pont fessier',why:['Sauter plus haut','Accélération plus rapide','Freiner et résister aux contacts','Protéger les articulations'],rules:['Talons au sol, genoux vers le petit orteil, dos droit.','On ajoute du poids seulement si la technique tient.']},
@@ -951,7 +1124,7 @@ function fill(){
   }
   $('sp-status').innerHTML=`<span>${ic}</span><div>${tx}</div>`;
 }
-function open(v){document.querySelector('nav [data-v="'+v+'"]').click();clearInterval(tm);sp.classList.add('out');setTimeout(()=>{sp.style.display='none'},460)}
+function open(v){showV(v);clearInterval(tm);sp.classList.add('out');setTimeout(()=>{sp.style.display='none'},460)}
 function show(){fill();sp.style.display='block';void sp.offsetWidth;sp.classList.remove('out');clearInterval(tm);tm=setInterval(rot,4500)}
 $('sp-go').onclick=()=>open(target);
 $('sp-chips').querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.v));
